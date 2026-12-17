@@ -1,3 +1,7 @@
+4787-4787
+g_ctp_parm_filename = "DBASE/COIN/DB_KaonLT/KaonLT_Calib_NoOffsets/04787.param"
+g_ctp_kinematics_filename = "DBASE/COIN/DB_KaonLT/standard_OfflineKaonLT_NoOffsets.kinematics"
+
 4827-4827
 g_ctp_parm_filename = "DBASE/COIN/DB_KaonLT/KaonLT_Calib_NoOffsets/04827.param"
 g_ctp_kinematics_filename = "DBASE/COIN/DB_KaonLT/standard_OfflineKaonLT_NoOffsets.kinematics"
@@ -1482,6 +1486,10 @@ g_ctp_kinematics_filename = "DBASE/COIN/DB_KaonLT/standard_OfflineKaonLT_NoOffse
 g_ctp_parm_filename = "DBASE/COIN/DB_KaonLT/KaonLT_Calib_NoOffsets/05334.param"
 g_ctp_kinematics_filename = "DBASE/COIN/DB_KaonLT/standard_OfflineKaonLT_NoOffsets.kinematics"
 
+6620-6620
+g_ctp_parm_filename = "DBASE/COIN/DB_KaonLT/KaonLT_Calib_NoOffsets/06620.param"
+g_ctp_kinematics_filename = "DBASE/COIN/DB_KaonLT/standard_OfflineKaonLT_NoOffsets.kinematics"
+
 6634-6634
 g_ctp_parm_filename = "DBASE/COIN/DB_KaonLT/KaonLT_Calib_NoOffsets/06634.param"
 g_ctp_kinematics_filename = "DBASE/COIN/DB_KaonLT/standard_OfflineKaonLT_NoOffsets.kinematics"
@@ -1508,6 +1516,10 @@ g_ctp_kinematics_filename = "DBASE/COIN/DB_KaonLT/standard_OfflineKaonLT_NoOffse
 
 6883-6883
 g_ctp_parm_filename = "DBASE/COIN/DB_KaonLT/KaonLT_Calib_NoOffsets/06883.param"
+g_ctp_kinematics_filename = "DBASE/COIN/DB_KaonLT/standard_OfflineKaonLT_NoOffsets.kinematics"
+
+7840-7840
+g_ctp_parm_filename = "DBASE/COIN/DB_KaonLT/KaonLT_Calib_NoOffsets/07840.param"
 g_ctp_kinematics_filename = "DBASE/COIN/DB_KaonLT/standard_OfflineKaonLT_NoOffsets.kinematics"
 
 7866-7866
@@ -1764,6 +1776,10 @@ g_ctp_kinematics_filename = "DBASE/COIN/DB_KaonLT/standard_OfflineKaonLT_NoOffse
 
 7938-7938
 g_ctp_parm_filename = "DBASE/COIN/DB_KaonLT/KaonLT_Calib_NoOffsets/07938.param"
+g_ctp_kinematics_filename = "DBASE/COIN/DB_KaonLT/standard_OfflineKaonLT_NoOffsets.kinematics"
+
+7947-7947
+g_ctp_parm_filename = "DBASE/COIN/DB_KaonLT/KaonLT_Calib_NoOffsets/07947.param"
 g_ctp_kinematics_filename = "DBASE/COIN/DB_KaonLT/standard_OfflineKaonLT_NoOffsets.kinematics"
 
 7974-7974

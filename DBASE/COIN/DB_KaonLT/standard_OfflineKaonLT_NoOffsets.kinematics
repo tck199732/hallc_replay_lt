@@ -1,3 +1,16 @@
+4787
+gpbeam = 10.585370000000001
+gtargmass_amu = 12.0107
+htheta_lab = -13.01
+ptheta_lab = 9.505
+hpcentral = 5.322
+ppcentral = 6.3
+ppartmass = 0.0005109
+hpartmass = 0.0005109
+helicity_freq = 29.5596
+HMS_RF_Offset = 0.0
+SHMS_RF_Offset = -1.03
+
 4827
 gpbeam = 10.585370000000001
 gtargmass_amu = 1.00794
@@ -5192,6 +5205,20 @@ HMS_RF_Offset = 0.0
 SHMS_RF_Offset = 0.72
 eHadCoinTime_Offset = 43.966
 
+6620
+gpbeam = 3.835
+gtargmass_amu = 12.0107
+htheta_lab = -38.6
+ptheta_lab = 9.5
+hpcentral = 2.026
+ppcentral = 3.007
+ppartmass = 0.0005109
+hpartmass = 0.0005109
+helicity_freq = 29.5596
+Bunch_Spacing_Override = 2.004
+HMS_RF_Offset = 0.0
+SHMS_RF_Offset = -0.348
+
 6634
 gpbeam = 3.835
 gtargmass_amu = 1.00794
@@ -5296,6 +5323,19 @@ Bunch_Spacing_Override = 2.004
 HMS_RF_Offset = 0.0
 SHMS_RF_Offset = 1.628
 eHadCoinTime_Offset = 47.995
+
+7840
+gpbeam = 6.1900900000000005
+gtargmass_amu = 1.00794
+hpcentral = 3.939
+ppcentral = 3.939
+htheta_lab = -11.005
+ptheta_lab = 13.005
+ppartmass = 0.493677
+hpartmass = 0.000511
+helicity_freq = 29.5596
+HMS_RF_Offset = 0.0
+SHMS_RF_Offset = 1.232
 
 7866
 gpbeam = 6.1900900000000005
@@ -6192,6 +6232,19 @@ helicity_freq = 29.5596
 HMS_RF_Offset = 0.0
 SHMS_RF_Offset = 0.197
 eHadCoinTime_Offset = 43.746
+
+7947
+gpbeam = 8.20883
+gtargmass_amu = 1.00794
+hpcentral = 5.745
+ppcentral = 5.745
+htheta_lab = -12.97
+ptheta_lab = 9.51
+ppartmass = 0.493677
+hpartmass = 0.000511
+helicity_freq = 29.5596
+HMS_RF_Offset = 0.0
+SHMS_RF_Offset = 0.197
 
 7974
 gpbeam = 8.20883
