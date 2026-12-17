@@ -39,8 +39,8 @@ tag = "NoOffsets"
 
 def main():
 
-    heep_lists = load_json("run_list/heep.json")
-    production_lists = load_json("run_list/production.json")
+    heep_lists = load_json(PWD / "heep/run_list.json")
+    production_lists = load_json(PWD / "production/run_list.json")
 
     all_runs = []
     for list_ in [heep_lists, production_lists]:

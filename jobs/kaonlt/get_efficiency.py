@@ -33,6 +33,7 @@ PROD_SETTINGS = [
 
 ################################################################################################################
 KAONLT_DIR = pathlib.Path(os.environ["KAONLT_DIR"])
+JOB_DIR = pathlib.Path(__file__).resolve().parent
 PROD_REPORT_OUTPUT_DIR = (
     KAONLT_DIR / "Replay/REPORT_OUTPUT/Analysis/KaonLT"
 )
@@ -44,7 +45,7 @@ HEEP_REPORT_OUTPUT_DIR = (
 
 def main():
 
-    prod_run_dict = load_run_list("run_list/production.json", PROD_SETTINGS)
+    prod_run_dict = load_run_list(JOB_DIR / "production/run_list.json", PROD_SETTINGS)
 
     output = process(
         prod_run_dict,
@@ -56,7 +57,7 @@ def main():
     write_json(output, f"{filestem}.json")
     dict_to_csv(output, f"{filestem}.csv")
 
-    # heep_run_dict = load_run_list("run_list/heep.json", HEEP_SETTINGS)
+    # heep_run_dict = load_run_list(JOB_DIR / "heep/run_list.json", HEEP_SETTINGS)
     # process(
     #     heep_run_dict,
     #     HEEP_REPORT_OUTPUT_DIR,

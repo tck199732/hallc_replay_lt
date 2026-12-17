@@ -102,7 +102,7 @@ def write_sbatch_script(
             "#!/bin/bash",
             sbatch_headers,
             "date",
-            f"cd {root_dir}",
+            f"cd {shlex.quote(str(root_dir))}",
             command,
             "scontrol show job $SLURM_JOB_ID",
             "seff $SLURM_JOB_ID",

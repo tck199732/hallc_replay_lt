@@ -6,6 +6,7 @@ import json
 
 ###############################################################################################################################################
 KAONLT_DIR = pathlib.Path(os.environ["KAONLT_DIR"])
+JOB_DIR = pathlib.Path(__file__).resolve().parent
 
 
 Q2_W = [
@@ -34,8 +35,8 @@ def main():
         for (q2, w), (shms, eps) in itertools.product(Q2_W, SHMS_EPS)
     ]
 
-    run_list_prod = load_json("run_list/production.json")
-    run_list_heep = load_json("run_list/heep.json")
+    run_list_prod = load_json(JOB_DIR / "production/run_list.json")
+    run_list_heep = load_json(JOB_DIR / "heep/run_list.json")
 
     missing_prod_files = check_missing_replays(
         run_list_prod, 

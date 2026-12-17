@@ -4,6 +4,8 @@ import itertools
 import json
 from typing import Optional
 
+JOB_DIR = pathlib.Path(__file__).resolve().parent
+
 ###############################################################################################################################################
 
 Q2_W = [
@@ -32,9 +34,9 @@ def main():
         for (q2, w), (shms, eps) in itertools.product(Q2_W, SHMS_EPS)
     ]
 
-    run_list_prod = load_json("run_list/production.json")
-    run_list_heep = load_json("run_list/heep.json")
-    run_list_sieve = load_json("run_list/sieve.json")
+    run_list_prod = load_json(JOB_DIR / "production/run_list.json")
+    run_list_heep = load_json(JOB_DIR / "heep/run_list.json")
+    run_list_sieve = load_json(JOB_DIR / "sieve/run_list.json")
 
     required_prod_files = check_required_files(run_list_prod, prod_settings)
     required_heep_files = check_required_files(run_list_heep, HEEP_SETTINGS)
