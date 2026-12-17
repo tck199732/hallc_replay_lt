@@ -1,0 +1,67 @@
+{
+    "10p6": {
+        "arm": "coin",
+        "date": "Autumn18",
+        "data_runs": [
+            4827,
+            4828,
+            4855,
+            4856,
+            4857,
+            4858,
+            4859,
+            4860,
+            4862,
+            4863
+        ],
+        "dummy_runs": [
+            4864
+        ]
+    },
+    "3p8": {
+        "arm": "coin",
+        "date": "Autumn18",
+        "data_runs": [
+            6634,
+            6635,
+            6636
+        ],
+        "dummy_runs": [
+            6637
+        ]
+    },
+    "4p9": {
+        "arm": "coin",
+        "date": "Autumn18",
+        "data_runs": [
+            6881,
+            6882
+        ],
+        "dummy_runs": [
+            6883
+        ]
+    },
+    "6p2": {
+        "arm": "coin",
+        "date": "Spring19",
+        "data_runs": [
+            7866,
+            7867
+        ],
+        "dummy_runs": [
+            7868
+        ]
+    },
+    "8p2": {
+        "arm": "coin",
+        "date": "Spring19",
+        "data_runs": [
+            7974,
+            7975,
+            7976
+        ],
+        "dummy_runs": [
+            7977
+        ]
+    }
+}
