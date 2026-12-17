@@ -268,5 +268,5 @@ void FullReplay_HeepSingles(Int_t RunNumber = 0, Int_t MaxEvent = 0) {
 	// Create report file from template
 	// analyzer->PrintReport("TEMPLATES/COIN/PRODUCTION/coin_production_new.template",
 	//			 Form("REPORT_OUTPUT/COIN/PRODUCTION/replay_coin_production_%d_%d.report", RunNumber, MaxEvent));  //
-	//optional
+	// optional
 }

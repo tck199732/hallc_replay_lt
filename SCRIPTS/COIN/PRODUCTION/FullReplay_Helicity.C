@@ -302,7 +302,7 @@ void FullReplay_Helicity(Int_t RunNumber = 0, Int_t MaxEvent = 0) {
 	   // Helicity scalers output
 	   // analyzer->PrintReport("TEMPLATES/HMS/SCALERS/hhelscalers.template",
 	   //			Form("REPORT_OUTPUT/Scalers/replay_hms_helicity_scalers_%d_%d.report", RunNumber, MaxEvent));  //
-	//optional analyzer->PrintReport("TEMPLATES/SHMS/SCALERS/phelscalers.template",
+	// optional analyzer->PrintReport("TEMPLATES/SHMS/SCALERS/phelscalers.template",
 	//			Form("REPORT_OUTPUT/Scalers/replay_shms_helicity_scalers_%d_%d.report", RunNumber, MaxEvent));  //
-	//optional
+	// optional
 }

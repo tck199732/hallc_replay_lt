@@ -40,7 +40,7 @@ void FullReplay_KaonLT_Phys_Prod(Int_t RunNumber = 0, Int_t MaxEvent = 0, bool a
 	// Load global parameters
 
 	std::string dbase_name =
-		apply_offset ? "DBASE/COIN/standard_KaonLT_Offsets.database" : "DBASE/COIN/standard_KaonLT_NoOffsets.database";
+		apply_offset ? "DBASE/COIN/standard_KaonLT.database" : "DBASE/COIN/standard_KaonLT_NoOffsets.database";
 	gHcParms->Define("gen_run_number", "Run Number", RunNumber);
 	gHcParms->AddString("g_ctp_database_filename", dbase_name.c_str());
 	gHcParms->Load(gHcParms->GetString("g_ctp_database_filename"), RunNumber);
