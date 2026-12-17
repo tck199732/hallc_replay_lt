@@ -1,20 +1,7 @@
-void replay_production_hms_coin(Int_t RunNumber = 0, Int_t MaxEvent = 0, Int_t FirstEvent = 0) {
-
-	// Get RunNumber and MaxEvent if not provided.
-	if (RunNumber == 0) {
-		cout << "Enter a Run Number (-1 to exit): ";
-		cin >> RunNumber;
-		if (RunNumber <= 0)
-			return;
-	}
-	if (MaxEvent == 0) {
-		cout << "\nNumber of Events to analyze: ";
-		cin >> MaxEvent;
-		if (MaxEvent == 0) {
-			cerr << "...Invalid entry\n";
-			exit;
-		}
-	}
+void replay_production_hms_coin(
+	Int_t RunNumber = 0, Int_t MaxEvent = 0, Int_t FirstEvent = 0, const std::string output_dir = "ROOTfiles/Analysis",
+	bool apply_offset = false
+) {
 
 	// Create file name patterns. Base this upon run number
 	const char *RunFileNamePattern;
@@ -30,15 +17,22 @@ void replay_production_hms_coin(Int_t RunNumber = 0, Int_t MaxEvent = 0, Int_t F
 	pathList.push_back("./raw_KaonLT");
 	pathList.push_back("./raw/../raw.copiedtotape");
 	pathList.push_back("./LUSTRE_LINKS/cache");
-	// pathList.push_back("./cache_kaonlt");
-	// pathList.push_back("./raw_volatile");
 
-	const char *ROOTFileNamePattern = "ROOTfiles/Analysis/50k/hms_coin_replay_production_%d_%d.root";
+	if (gSystem->AccessPathName(output_dir.c_str())) {
+		if (gSystem->mkdir(output_dir.c_str(), kTRUE) != 0) {
+			std::cerr << "Error: Cannot create directory: " << output_dir << std::endl;
+			return;
+		}
+	}
+
+	const std::string ROOTFileNamePattern = output_dir + "/hms_coin_replay_production_%d_%d.root";
 
 	// Load Global parameters
 	// Add variables to global list.
+	std::string dbase_name =
+		apply_offset ? "DBASE/COIN/standard_KaonLT.database" : "DBASE/COIN/standard_KaonLT_NoOffsets.database";
 	gHcParms->Define("gen_run_number", "Run Number", RunNumber);
-	gHcParms->AddString("g_ctp_database_filename", "DBASE/COIN/standard.database");
+	gHcParms->AddString("g_ctp_database_filename", dbase_name.c_str());
 	gHcParms->Load(gHcParms->GetString("g_ctp_database_filename"), RunNumber);
 	gHcParms->Load(gHcParms->GetString("g_ctp_parm_filename"));
 	gHcParms->Load(gHcParms->GetString("g_ctp_kinematics_filename"), RunNumber);
@@ -161,7 +155,7 @@ void replay_production_hms_coin(Int_t RunNumber = 0, Int_t MaxEvent = 0, Int_t F
 	run->Print();
 
 	// Define the analysis parameters
-	TString ROOTFileName = Form(ROOTFileNamePattern, RunNumber, MaxEvent);
+	TString ROOTFileName = Form(ROOTFileNamePattern.c_str(), RunNumber, MaxEvent);
 	analyzer->SetCountMode(2); // 0 = counter is # of physics triggers
 							   // 1 = counter is # of all decode reads
 							   // 2 = counter is event number
