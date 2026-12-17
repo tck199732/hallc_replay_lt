@@ -1,6 +1,6 @@
 void replay_production_hms_coin(
 	Int_t RunNumber = 0, Int_t MaxEvent = 0, Int_t FirstEvent = 0, const std::string output_dir = "ROOTfiles/Analysis",
-	bool apply_offset = false
+	const std::string& dbase_name = "DBASE/COIN/standard_KaonLT_NoOffsets.database"
 ) {
 
 	// Create file name patterns. Base this upon run number
@@ -29,8 +29,6 @@ void replay_production_hms_coin(
 
 	// Load Global parameters
 	// Add variables to global list.
-	std::string dbase_name =
-		apply_offset ? "DBASE/COIN/standard_KaonLT.database" : "DBASE/COIN/standard_KaonLT_NoOffsets.database";
 	gHcParms->Define("gen_run_number", "Run Number", RunNumber);
 	gHcParms->AddString("g_ctp_database_filename", dbase_name.c_str());
 	gHcParms->Load(gHcParms->GetString("g_ctp_database_filename"), RunNumber);

@@ -9,7 +9,7 @@ from typing import Optional
 def main():
 
 
-    run_list_sieve = load_json("run_list/sieve.json")
+    run_list_sieve = load_json(pathlib.Path(__file__).resolve().parent / "sieve/run_list.json")
     required_sieve_files = check_required_files(run_list_sieve, None)
 
     print(f"Required Sieve cache files :")

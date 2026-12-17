@@ -5,9 +5,7 @@
     "cpus-per-task": 1,
     "mem-per-cpu": "16G",
     "account": "hallc",
-    "job-name": "job-name", 
+    "job-name": "job-name",
     "mail-type": "FAIL,STAGE_OUT,TIME_LIMIT",
     "mail-user": "ckin@jlab.org"
 }
-
-
