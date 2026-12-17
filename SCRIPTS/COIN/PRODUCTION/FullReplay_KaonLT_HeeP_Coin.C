@@ -1,4 +1,4 @@
-void FullReplay_KaonLT_HeeP_Coin_updated(Int_t RunNumber = 0, Int_t MaxEvent = 0, bool apply_offset=false) {
+void FullReplay_KaonLT_HeeP_Coin_updated(Int_t RunNumber = 0, Int_t MaxEvent = 0, bool apply_offset = false) {
 
 	// Get RunNumber and MaxEvent if not provided.
 	if (RunNumber == 0) {
@@ -39,7 +39,8 @@ void FullReplay_KaonLT_HeeP_Coin_updated(Int_t RunNumber = 0, Int_t MaxEvent = 0
 	const char *ROOTFileNamePattern = "ROOTfiles/Analysis/HeeP/Kaon_coin_replay_production_%d_%d.root";
 
 	// Load global parameters
-    std::string dbase_name = apply_offset ? "DBASE/COIN/standard_KaonLT_Offsets.database" : "DBASE/COIN/standard_KaonLT_NoOffsets.database";
+	std::string dbase_name =
+		apply_offset ? "DBASE/COIN/standard_KaonLT_Offsets.database" : "DBASE/COIN/standard_KaonLT_NoOffsets.database";
 	gHcParms->Define("gen_run_number", "Run Number", RunNumber);
 	gHcParms->AddString("g_ctp_database_filename", dbase_name.c_str());
 	gHcParms->Load(gHcParms->GetString("g_ctp_database_filename"), RunNumber);
@@ -298,7 +299,7 @@ void FullReplay_KaonLT_HeeP_Coin_updated(Int_t RunNumber = 0, Int_t MaxEvent = 0
 	analyzer->PrintReport(
 		"TEMPLATES/COIN/PRODUCTION/KaonLT_TEMP/KaonLT_Offline_HEEP_Coin.template",
 		Form("REPORT_OUTPUT/Analysis/General/replay_coin_heep_%d_%d.report", RunNumber, MaxEvent)
-        // ckt : shouldn't this be REPORT_OUTPUT/Analysis/HeeP/replay_coin_heep_%d_%d.report =.= 
+		// ckt : shouldn't this be REPORT_OUTPUT/Analysis/HeeP/replay_coin_heep_%d_%d.report =.=
 	); // optional
 	// Helicity scalers output
 	analyzer->PrintReport(
