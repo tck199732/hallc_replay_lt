@@ -46,6 +46,8 @@ def main():
     (REPLAY_DIR / OUTPUT_DBASE).write_text("\n\n".join(entries) + "\n")
     print(f"Wrote {OUTPUT_DBASE} for {len(runs)} sieve runs.")
 
+    (REPLAY_DIR / PARAM_DIR / ".gitignore").write_text("*\n")
+
 
 if __name__ == "__main__":
     main()

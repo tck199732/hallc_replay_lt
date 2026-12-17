@@ -16,4 +16,4 @@ python3 jobs/pionlt/sieve/main.py --run-number 11845
 python3 jobs/pionlt/sieve/submit.py
 ```
 
-The runner uses `UTIL_PION/scripts/optics/run_optics.sh` and expects `hcana` at the replay repository root. Use `python3 jobs/pionlt/check_missing_runs_cache.py` to list raw files that need staging on the farm.
+The runner uses `UTIL_PION/scripts/optics/run_optics.sh`, which loads the HCANA and replay setup scripts before running both arms. HCANA defaults to `/group/c-pionlt/hcana`. Set `HCANAPATH` to use a different build. Use `python3 jobs/pionlt/check_missing_runs_cache.py` to list raw files that need staging on the farm.
