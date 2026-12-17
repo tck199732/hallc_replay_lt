@@ -6,7 +6,7 @@ import subprocess
 REPLAYPATH = pathlib.Path(__file__).resolve().parents[3]
 UTILPATH = REPLAYPATH / "UTIL_KAONLT"
 
-SCRIPT = UTILPATH / "scripts/online_physics/KaonLT/optics/run_optics.sh"
+SCRIPT = UTILPATH / "scripts/optics/run_optics.sh"
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Run a KaonLT sieve replay.")

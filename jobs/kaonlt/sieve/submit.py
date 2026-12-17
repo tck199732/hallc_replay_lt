@@ -77,7 +77,14 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Submit KaonLT sieve replays.")
     parser.add_argument("-d", "--debug", action="store_true", help="Write Slurm scripts only.")
     args = parser.parse_args()
+
+    d = load_json(JOB_DIR / "run_list.json")
+    # d = {
+    #     "KaonLT_2018" : {
+    #         "data_runs": [6620]
+    #     }
+    # }
     submit(
-        load_json(JOB_DIR / "run_list.json"),
+        d,
         debug=args.debug,
     )
