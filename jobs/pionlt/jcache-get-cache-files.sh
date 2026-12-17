@@ -1,0 +1,3 @@
+#!/bin/bash
+
+jcache get /mss/hallc/c-pionlt/raw/shms_all_12224.dat /mss/hallc/c-pionlt/raw/shms_all_12225.dat /mss/hallc/c-pionlt/raw/shms_all_12226.dat /mss/hallc/c-pionlt/raw/shms_all_12227.dat /mss/hallc/c-pionlt/raw/shms_all_12229.dat /mss/hallc/c-pionlt/raw/shms_all_12230.dat /mss/hallc/c-pionlt/raw/shms_all_13044.dat /mss/hallc/c-pionlt/raw/shms_all_13045.dat /mss/hallc/c-pionlt/raw/shms_all_13046.dat /mss/hallc/c-pionlt/raw/shms_all_13047.dat /mss/hallc/c-pionlt/raw/shms_all_13048.dat /mss/hallc/c-pionlt/raw/shms_all_13049.dat /mss/hallc/c-pionlt/raw/shms_all_13050.dat

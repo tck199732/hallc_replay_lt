@@ -8,7 +8,7 @@ from inspect import cleandoc
 import math
 
 PWD = pathlib.Path(__file__).parent.resolve()
-ROOT_DIR = PWD.parent.resolve()
+ROOT_DIR = PWD.parent.parent.resolve()
 
 ################################################################################################
 hms_offsets = {
@@ -122,6 +122,9 @@ def main():
                 f.write(l)
 
     write_dbase(new_dbase, ROOT_DIR / f"DBASE/COIN/standard_KaonLT_{tag}.database")
+
+    with open(ROOT_DIR / f"DBASE/COIN/DB_KaonLT/KaonLT_Calib_{tag}/.gitignore", "w") as f:
+        f.write("*\n")
 
 
 def load_json(fname: pathlib.Path) -> OrderedDict[str, Any]:

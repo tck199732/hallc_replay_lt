@@ -6,6 +6,7 @@ import pathlib
 import itertools
 import time
 from datetime import datetime
+from typing import Optional
 
 from sbatch import (
     count_user_jobs,
@@ -15,78 +16,27 @@ from sbatch import (
 
 ###############################################################################################################################################
 
-Q2_W = [
-    ("5p5", "3p02"),
-    ("4p4", "2p74"),
-    ("3p0", "3p14"),
-    ("3p0", "2p32"),
-    ("2p1", "2p95"),
-]
-
-SHMS_EPS = [
-    ("left", "low"),
-    ("left", "high"),
-    ("right", "high"),
-    ("center", "high"),
-    ("center", "low"),
-]
-
-HEEP_SETTINGS = ["10p6", "8p2", "6p2", "4p9", "3p8"]
-
-
 N_JOBS_STOP_WAITING = 1000
 
 SBATCH_JSON = "sbatch.json"
 SCRIPT = "main.py"
 
-
 PWD = pathlib.Path.cwd()
-SBATCH_SCRIPTS_DIR = PWD.parent / "ROOTfiles"
+SBATCH_SCRIPTS_DIR = PWD.parent.parent / "ROOTfiles"
 
 ###############################################################################################################################################
 
-
 def main(args):
 
-    prod_settings = [
-        f"Q{q2}_W{w}_{shms}_{eps}"
-        for (q2, w), (shms, eps) in itertools.product(Q2_W, SHMS_EPS)
-    ]
-
-    prod_run_dict = load_run_list("run_list/production.json", prod_settings)
-    heep_run_dict = load_run_list("run_list/heep.json", HEEP_SETTINGS)
-
-    # uncomment for debugging
-    # prod_run_dict = {
-    #     "Q2p1_W2p95_left_low": {
-    #         "data_runs": [
-    #             "7904",
-    #         ],
-    #         "dummy_runs": []
-    #     }
-    # }
-
-    # heep_run_dict = {
-    #     "6p2": {
-    #         "arm": "coin",
-    #         "date": "Spring19",
-    #         "data_runs": [
-    #             7866,
-    #             7867
-    #         ],
-    #         "dummy_runs": [
-    #             7868
-    #         ]
-    #     },
-    # }
-
-    if args.heep_only:
-        submit(heep_run_dict, runtype="HeePCoin", debug=args.debug)
-    elif args.prod_only:
-        submit(prod_run_dict, runtype="Prod", debug=args.debug)
-    else:
-        submit(prod_run_dict, runtype="Prod", debug=args.debug)
-        submit(heep_run_dict, runtype="HeePCoin", debug=args.debug)
+    if args.run_type in ("sieve", "all"):
+        sieve_run_dict = load_run_list(
+            "run_list/sieve.json", None
+        )
+        sieve_run_dict = {
+            list(sieve_run_dict.keys())[0] : {"data_runs": sieve_run_dict[list(sieve_run_dict.keys())[0]]["data_runs"][:1]}
+        }
+        print(sieve_run_dict)
+        # submit(sieve_run_dict, runtype="Sieve", debug=args.debug)    
 
 
 def submit(run_dict: dict[str, dict], runtype: str = "Prod", debug: bool = False):
@@ -173,22 +123,32 @@ def load_json(file_path):
         return json.load(f)
 
 
-def load_run_list(file_path, keys: list[str]):
+def load_run_list(file_path, keys: Optional[list[str]]):
     d = load_json(file_path)
+    if keys is None:
+        return d
     for key in keys:
         if key not in d:
             raise KeyError(f"Key '{key}' not found in run_info.")
     return {k: v for k, v in d.items() if k in keys}
 
+ 
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("-d", "--debug", action="store_true", help="Enable debug mode.")
+
     parser.add_argument(
-        "--heep-only", action="store_true", help="Submit only HEEP jobs."
+        "-d", "--debug",
+        action="store_true",
+        help="Enable debug mode.",
     )
+
     parser.add_argument(
-        "--prod-only", action="store_true", help="Submit only production jobs."
+        "-t", "--run-type",
+        choices=["prod", "heep", "sieve", "all"],
+        default="all",
+        help="Run type to submit (default: %(default)s).",
     )
-    args = parser.parse_args()
-    main(args)
+
+    main(parser.parse_args())

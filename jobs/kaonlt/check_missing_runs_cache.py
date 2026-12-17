@@ -2,6 +2,7 @@
 import pathlib
 import itertools
 import json
+from typing import Optional
 
 ###############################################################################################################################################
 
@@ -33,9 +34,11 @@ def main():
 
     run_list_prod = load_json("run_list/production.json")
     run_list_heep = load_json("run_list/heep.json")
+    run_list_sieve = load_json("run_list/sieve.json")
 
     required_prod_files = check_required_files(run_list_prod, prod_settings)
     required_heep_files = check_required_files(run_list_heep, HEEP_SETTINGS)
+    required_sieve_files = check_required_files(run_list_sieve, None)
 
     print("\n")
     print(f"Required production cache files :")
@@ -56,8 +59,15 @@ def main():
     print("\n")
     print("-" * 80)
 
+    print(f"Required Sieve cache files :")
+    print("-" * 80)
 
-def check_required_files(run_info: dict[str, dict], keys: list[str]) -> list[str]:
+    chain_sieve = " ".join(required_sieve_files)
+    print(chain_sieve)
+    print("\n")
+    print("-" * 80)
+
+def check_required_files(run_info: dict[str, dict], keys:Optional[list[str]]) -> list[str]:
     """
     Extract missing cache files for the given run information and keys.
 
@@ -80,16 +90,18 @@ def check_required_files(run_info: dict[str, dict], keys: list[str]) -> list[str
         List of required cache files that are missing from the cache directory.
 
     """
+    if keys is None:
+        keys = list(run_info.keys())
+
     for key in keys:
         if key not in run_info:
             raise KeyError(f"Missing run list for key: {key}")
 
     required_runs = []
     for key in keys:
-        if key not in run_info:
-            raise KeyError(f"Missing run list for key: {key}")
-
-        runs = run_info[key]["data_runs"] + run_info[key]["dummy_runs"]
+        runs = run_info[key]["data_runs"] 
+        dummy_runs = run_info[key].get("dummy_runs", [])
+        runs += dummy_runs
         required_runs.extend(runs)
 
         print(f"Processing key: {key} with {len(runs)} runs.")

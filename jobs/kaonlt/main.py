@@ -4,7 +4,7 @@ import subprocess
 import pathlib
 import argparse
 
-REPLAYPATH = pathlib.Path(__file__).parent.parent.absolute()
+REPLAYPATH = pathlib.Path(__file__).parent.parent.parent.absolute()
 UTILPATH = REPLAYPATH / "UTIL_KAONLT"
 
 assert (
@@ -14,12 +14,12 @@ print(f"\nRunning in {str(REPLAYPATH)}", end="\n\n")
 
 SCRIPTS = {
     "Prod": UTILPATH
-    / "scripts/online_physics/KaonLT/kaon_prod_replay_analysis_sw_updated.sh",
+    / "scripts/online_physics/KaonLT/kaon_prod_replay_analysis_sw.sh",
     # "Lumi": UTILPATH / "scripts/online_physics/KaonLT/luminosity/replay_lumi.sh",
     # "HeePSing": UTILPATH / "scripts/heep/sing_heepYield.sh",
-    "HeePCoin": UTILPATH / "scripts/heep/coin_heepYield_updated.sh",
+    "HeePCoin": UTILPATH / "scripts/heep/coin_heepYield.sh",
     # "fADC": UTILPATH / "scripts/online_physics/KaonLT/fADC_SIDIS/fADC_Analysis.sh",
-    # "Optics": UTILPATH / "scripts/online_physics/KaonLT/optics/run_optics.sh",
+    "Optics": UTILPATH / "scripts/online_physics/KaonLT/run_optics.sh",
 }
 
 
