@@ -144,6 +144,7 @@ block H.gtr.*
 block H.kin.*
 block H.rb.*
 block H.react.*
+block H.extcor.*
 
 # SHMS branches
 
@@ -290,6 +291,7 @@ block P.gtr.*
 block P.kin.*
 block P.rb.*
 block P.react.*
+block P.extcor.*
 
 # Epics data
 begin epics

@@ -1,0 +1,8 @@
+pmomentum_factor = 0.000 
+pdelta_offset = 0.0
+ptheta_offset = 0.0
+pphi_offset   = 0.0
+pcer_debug_adc = 1
+ppcentral_offset = 0.0
+pthetacentral_offset = 0.0
+p_oopcentral_offset = 0.0
