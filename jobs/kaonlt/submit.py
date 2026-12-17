@@ -100,8 +100,7 @@ def main(args):
         sieve_run_dict = {
             list(sieve_run_dict.keys())[0] : {"data_runs": sieve_run_dict[list(sieve_run_dict.keys())[0]]["data_runs"][:1]}
         }
-        print(sieve_run_dict)
-        # submit(sieve_run_dict, runtype="Sieve", debug=args.debug)    
+        submit(sieve_run_dict, runtype="Sieve", debug=args.debug)    
 
 
 def submit(run_dict: dict[str, dict], runtype: str = "Prod", debug: bool = False):
@@ -111,7 +110,7 @@ def submit(run_dict: dict[str, dict], runtype: str = "Prod", debug: bool = False
     job_count = 0
     for prod_setting, run_list in run_dict.items():
         data_runs = run_list["data_runs"]
-        dummy_runs = run_list["dummy_runs"]
+        dummy_runs = run_list.get("dummy_runs", [])
         target = ["LH2"] * len(data_runs) + ["Dummy10cm"] * len(dummy_runs)
 
         for run, tgt in zip(data_runs + dummy_runs, target):

@@ -19,7 +19,7 @@ SCRIPTS = {
     # "HeePSing": UTILPATH / "scripts/heep/sing_heepYield.sh",
     "HeePCoin": UTILPATH / "scripts/heep/coin_heepYield.sh",
     # "fADC": UTILPATH / "scripts/online_physics/KaonLT/fADC_SIDIS/fADC_Analysis.sh",
-    "Optics": UTILPATH / "scripts/online_physics/KaonLT/run_optics.sh",
+    "Optics": UTILPATH / "scripts/online_physics/KaonLT/optics/run_optics.sh",
 }
 
 
@@ -41,6 +41,11 @@ def main(args):
     if args.run_type == "Prod":
         script = [str(script_pth), str(run_number), target]
     elif args.run_type == "HeePCoin":
+        script = [
+            str(script_pth),
+            str(run_number),
+        ]
+    elif args.run_type == "Optics":
         script = [
             str(script_pth),
             str(run_number),
