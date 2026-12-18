@@ -3,7 +3,7 @@
 # stupid script to patch the crazy replay structure design.
 
 ln -s /cache/hallc/spring17/raw cache
-ln -s /cache/hallc/c-pionlt/analysis cache_pionlt
+ln -s /cache/hallc/c-pionlt/raw cache_pionlt
 
 VOLATILE="/lustre24/expphy/volatile/hallc/c-kaonlt/${USER}"
 REPLAY_OUT="${VOLATILE}/KaonLT_analysis/Replay"
