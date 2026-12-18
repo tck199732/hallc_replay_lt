@@ -77,5 +77,13 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Submit PionLT sieve replays.")
     parser.add_argument("-d", "--debug", action="store_true", help="Write Slurm scripts only.")
     args = parser.parse_args()
+    d = load_json(JOB_DIR / "run_list.json")
+    d = {
+          "PionLT_2021": {
+    "data_runs": [
+      13044
+    ]
+  }
 
-    submit(load_json(JOB_DIR / "run_list.json"), debug=args.debug)
+    }
+    submit(d, debug=args.debug)

@@ -1,6 +1,8 @@
 void replay_production_hms_coin(
 	Int_t RunNumber = 0, Int_t MaxEvent = 0, Int_t FirstEvent = 0, const std::string output_dir = "ROOTfiles/Analysis",
-	const std::string& dbase_name = "DBASE/COIN/standard_KaonLT_NoOffsets.database"
+	const std::string &dbase_name = "DBASE/COIN/standard_KaonLT_NoOffsets.database"
+    const std::string& data_dir="./cache" // kaonlt
+    // const std::string& data_dir="./cache_pionlt" // pionlt
 ) {
 
 	// Create file name patterns. Base this upon run number
@@ -16,8 +18,8 @@ void replay_production_hms_coin(
 	pathList.push_back("./raw_PionLT");
 	pathList.push_back("./raw_KaonLT");
 	pathList.push_back("./raw/../raw.copiedtotape");
-    pathList.push_back("./cache");
-    
+	pathList.push_back(data_dir.c_str());
+
 	if (gSystem->AccessPathName(output_dir.c_str())) {
 		if (gSystem->mkdir(output_dir.c_str(), kTRUE) != 0) {
 			std::cerr << "Error: Cannot create directory: " << output_dir << std::endl;

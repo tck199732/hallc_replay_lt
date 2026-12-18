@@ -1,6 +1,8 @@
 void replay_production_shms_coin(
 	Int_t RunNumber = 0, Int_t MaxEvent = 0, Int_t FirstEvent = 1, const std::string output_dir = "ROOTfiles/Analysis",
-	const std::string& dbase_name = "DBASE/COIN/standard_KaonLT_NoOffsets.database"
+	const std::string &dbase_name = "DBASE/COIN/standard_KaonLT_NoOffsets.database",
+    const std::string& data_dir="./cache" // kaonlt
+    // const std::string& data_dir="./cache_pionlt" // pionlt
 ) {
 
 	const char *RunFileNamePattern;
@@ -16,7 +18,7 @@ void replay_production_shms_coin(
 	pathList.push_back("./raw.PionLT");
 	pathList.push_back("./raw_KaonLT");
 	pathList.push_back("./raw/../raw.copiedtotape");
-    pathList.push_back("./cache");
+	pathList.push_back(data_dir.c_str());
 
 	if (gSystem->AccessPathName(output_dir.c_str())) {
 		if (gSystem->mkdir(output_dir.c_str(), kTRUE) != 0) {
