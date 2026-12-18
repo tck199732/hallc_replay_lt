@@ -1,4 +1,5 @@
-void FullReplay_KaonLT_Phys_Prod(Int_t RunNumber = 0, Int_t MaxEvent = 0, bool apply_offset = false) {
+void FullReplay_KaonLT_Phys_Prod(Int_t RunNumber = 0, Int_t MaxEvent = 0, bool apply_offset = false,
+	const std::string &data_dir = "./cache") {
 
 	// Get RunNumber and MaxEvent if not provided.
 	if (RunNumber == 0) {
@@ -32,7 +33,7 @@ void FullReplay_KaonLT_Phys_Prod(Int_t RunNumber = 0, Int_t MaxEvent = 0, bool a
 	pathList.push_back("./raw_PionLT");
 	pathList.push_back("./raw_KaonLT");
 	pathList.push_back("./raw/../raw.copiedtotape");
-	pathList.push_back("./cache");
+	pathList.push_back(data_dir.c_str());
 
 	// const char* RunFileNamePattern = "raw/coin_all_%05d.dat";
 	const char *ROOTFileNamePattern = "ROOTfiles/Analysis/KaonLT/Kaon_coin_replay_production_%d_%d.root";

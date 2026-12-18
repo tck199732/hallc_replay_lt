@@ -1,4 +1,5 @@
-void replay_KaonLT_coin_scalers(Int_t RunNumber = 0, Int_t MaxEvent = 0, Int_t FirstEvent = 1) {
+void replay_KaonLT_coin_scalers(Int_t RunNumber = 0, Int_t MaxEvent = 0, Int_t FirstEvent = 1,
+	const std::string &data_dir = "./cache") {
 
 	// Get RunNumber and MaxEvent if not provided.
 	if (RunNumber == 0) {
@@ -32,7 +33,7 @@ void replay_KaonLT_coin_scalers(Int_t RunNumber = 0, Int_t MaxEvent = 0, Int_t F
 	pathList.push_back("./raw_PionLT");
 	pathList.push_back("./raw_KaonLT");
 	pathList.push_back("./raw/../raw.copiedtotape");
-	pathList.push_back("./cache");
+	pathList.push_back(data_dir.c_str());
 
 	const char *ROOTFileNamePattern = "ROOTfiles/Scalers/coin_KaonLT_replay_scalers_%d_%d.root";
 
