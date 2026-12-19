@@ -7,7 +7,7 @@ import shlex
 import time
 from datetime import datetime
 
-from sbatch import count_user_jobs, format_program_settings, submit_sbatch_script
+from sbatch import count_user_jobs, submit_sbatch_script
 
 N_JOBS_STOP_WAITING = 1000
 JOB_DIR = pathlib.Path(__file__).resolve().parent
@@ -42,6 +42,10 @@ def submit(run_dict: dict[str, dict], *, debug: bool = False):
 
 def submit_a_job(run, tag: str, debug: bool = False):
     """Submit a replay job to Slurm."""
+    run_number = int(str(run))
+    if not 1000 <= run_number <= 9999:
+        raise ValueError("Run number must be a four-digit positive integer.")
+
     sbatch_config = load_json(SBATCH_JSON)
     sbatch_config["job-name"] = f"replay_{run}_{tag}"
 
@@ -51,12 +55,11 @@ def submit_a_job(run, tag: str, debug: bool = False):
     sbatch_config["output"] = str(farm_out / f"slurm_logs/{run}.out")
     sbatch_config["error"] = str(farm_out / f"slurm_logs/{run}.err")
 
-    program_settings = format_program_settings({"--run-number": run})
     command = "\n".join(
         [
             "module use /cvmfs/oasis.opensciencegrid.org/jlab/scicomp/sw/el9/modulefiles",
             "module load root/6.24.08-gcc11.4.0",
-            f"python3 {shlex.quote(str(JOB_DIR / 'main.py'))} {program_settings}",
+            shlex.join(["bash", str(JOB_DIR / "run_optics.sh"), str(run_number)]),
         ]
     )
     submit_sbatch_script(

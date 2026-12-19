@@ -39,7 +39,7 @@ cd "$HCANAPATH"
 source "$HCANAPATH/setup.sh"
 
 cd "$REPLAYPATH"
-source "$REPLAYPATH/setup.sh"
+export DB_DIR=DBASE
 
 ###################################################################################################################################################
 mkdir -p $REPLAYPATH/PARAM/HMS/BCM/CALIB

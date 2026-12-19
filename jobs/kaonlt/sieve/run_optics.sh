@@ -49,7 +49,7 @@ cd "$HCANAPATH"
 source "$HCANAPATH/setup.sh"
 
 cd "$REPLAYPATH"
-source "$REPLAYPATH/setup.sh"
+export DB_DIR=DBASE
 # #################################################################################################################################################
 
 "$HCANA_EXE" -l -q -b \

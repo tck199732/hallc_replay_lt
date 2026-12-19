@@ -33,7 +33,7 @@ cd "$HCANAPATH"
 source "$HCANAPATH/setup.sh"
 
 cd "$REPLAYPATH"
-source "$REPLAYPATH/setup.sh"
+export DB_DIR=DBASE
 
 "$HCANA_EXE" -l -q -b "SCRIPTS/HMS/PRODUCTION/replay_production_hms_coin.C($RUNNUMBER,$MAXEVENTS,0,\"$OUTPUT_DIR\",\"$DBASE\",\"$DATA_DIR\")"
 
