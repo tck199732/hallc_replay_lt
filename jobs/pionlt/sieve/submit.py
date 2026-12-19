@@ -78,12 +78,12 @@ if __name__ == "__main__":
     parser.add_argument("-d", "--debug", action="store_true", help="Write Slurm scripts only.")
     args = parser.parse_args()
     d = load_json(JOB_DIR / "run_list.json")
-    d = {
-          "PionLT_2021": {
-    "data_runs": [
-      13044
-    ]
-  }
+#     d = {
+#           "PionLT_2021": {
+#     "data_runs": [
+#       13044
+#     ]
+#   }
 
-    }
+#     }
     submit(d, debug=args.debug)

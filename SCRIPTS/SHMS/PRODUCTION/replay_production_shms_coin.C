@@ -177,9 +177,9 @@ void replay_production_shms_coin(
 	// Define cuts file
 	analyzer->SetCutFile("DEF-files/PRODUCTION/CUTS/50k/Full_Replay_50k_SHMS_cuts.def"); // optional
 	// File to record accounting information for cuts
-	analyzer->SetSummaryFile(
-		Form("REPORT_OUTPUT/Analysis/50k/summary_coin_production_%d_%d.report", RunNumber, MaxEvent)
-	); // optional
+	// analyzer->SetSummaryFile(
+	// 	Form("REPORT_OUTPUT/Analysis/50k/summary_coin_production_%d_%d.report", RunNumber, MaxEvent)
+	// ); // optional
 	// Start the actual analysis.
 	analyzer->Process(run);
 	// Create report file from template
