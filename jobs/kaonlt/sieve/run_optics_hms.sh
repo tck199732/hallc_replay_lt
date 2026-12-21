@@ -3,7 +3,7 @@
 # Input params - run number and max number of events
 RUNNUMBER=$1
 MAXEVENTS=-1
-OUTPUT_DIR="ROOTfiles/Analysis/50k"
+OUTPUT_DIR="ROOTfiles/Analysis/Optics"
 DBASE="DBASE/COIN/standard_KaonLT_NoOffsets.database"
 DATA_DIR="./cache"
 
