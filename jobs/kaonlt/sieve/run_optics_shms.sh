@@ -52,8 +52,7 @@ cd "$REPLAYPATH"
 export DB_DIR=DBASE
 # #################################################################################################################################################
 
-"$HCANA_EXE" -l -q -b \
-    "SCRIPTS/HMS/PRODUCTION/replay_production_hms_coin.C($RUNNUMBER,$MAXEVENTS,0,\"$OUTPUT_DIR\",\"$DBASE\",\"$DATA_DIR\")"
+mkdir -p "$OUTPUT_DIR"
 
 "$HCANA_EXE" -l -q -b \
     "SCRIPTS/SHMS/PRODUCTION/replay_production_shms_coin.C($RUNNUMBER,$MAXEVENTS,0,\"$OUTPUT_DIR\",\"$DBASE\",\"$DATA_DIR\")"

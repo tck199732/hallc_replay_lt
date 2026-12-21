@@ -9,7 +9,8 @@ Use `jobs/kaonlt/create_dbase.py` to prepare the zero-offset replay database and
 ```sh
 bash jobs/kaonlt/production/kaon_prod_replay_analysis_sw.sh 8192 LH2
 bash jobs/kaonlt/heep/coin_heepYield.sh 4827
-bash jobs/kaonlt/sieve/run_optics.sh 6620
+bash jobs/kaonlt/sieve/run_optics_hms.sh 7840
+bash jobs/kaonlt/sieve/run_optics_shms.sh 6620
 ```
 
 HeeP accepts an optional second positional argument for the maximum number of events and defaults to all events. The runners use their configured JLab replay paths.
@@ -20,6 +21,8 @@ HeeP accepts an optional second positional argument for the maximum number of ev
 python3 jobs/kaonlt/production/submit.py
 python3 jobs/kaonlt/heep/submit.py
 python3 jobs/kaonlt/sieve/submit.py
+python3 jobs/kaonlt/sieve/submit.py --arm hms
+python3 jobs/kaonlt/sieve/submit.py --arm shms
 ```
 
-Each command submits every run in its folder's `run_list.json`. Production uses `LH2` for data runs and `Dummy10cm` for dummy runs. Add `--debug` to write the Slurm scripts to `ROOTfiles/` for review before submitting.
+Production and HeeP submit every run in their respective `run_list.json` files. Production uses `LH2` for data runs and `Dummy10cm` for dummy runs. Sieve submits separate jobs from `hms.json` and `shms.json`, with both arms selected by default. Add `--debug` to write the Slurm scripts to `ROOTfiles/` for review before submitting.

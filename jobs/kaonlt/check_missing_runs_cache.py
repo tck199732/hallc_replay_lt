@@ -36,7 +36,11 @@ def main():
 
     run_list_prod = load_json(JOB_DIR / "production/run_list.json")
     run_list_heep = load_json(JOB_DIR / "heep/run_list.json")
-    run_list_sieve = load_json(JOB_DIR / "sieve/run_list.json")
+    run_list_sieve = {
+        f"{arm}_{key}": group
+        for arm in ("hms", "shms")
+        for key, group in load_json(JOB_DIR / f"sieve/{arm}.json").items()
+    }
 
     required_prod_files = check_required_files(run_list_prod, prod_settings)
     required_heep_files = check_required_files(run_list_heep, HEEP_SETTINGS)

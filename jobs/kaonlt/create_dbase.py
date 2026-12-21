@@ -41,10 +41,11 @@ def main():
 
     heep_lists = load_json(PWD / "heep/run_list.json")
     production_lists = load_json(PWD / "production/run_list.json")
-    sieve_lists = load_json(PWD / "sieve/run_list.json")
+    hms_lists = load_json(PWD / "sieve/hms.json")
+    shms_lists = load_json(PWD / "sieve/shms.json")
 
     all_runs = []
-    for list_ in [heep_lists, production_lists, sieve_lists]:
+    for list_ in [heep_lists, production_lists, hms_lists, shms_lists]:
         for key in list_.keys():
             all_runs.extend(list_[key]["data_runs"])
             all_runs.extend(list_[key].get("dummy_runs", []))
