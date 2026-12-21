@@ -1,5 +1,6 @@
-void replay_KaonLT_coin_scalers(Int_t RunNumber = 0, Int_t MaxEvent = 0, Int_t FirstEvent = 1,
-	const std::string &data_dir = "./cache") {
+void replay_KaonLT_coin_scalers(
+	Int_t RunNumber = 0, Int_t MaxEvent = 0, Int_t FirstEvent = 1, const std::string &data_dir = "./cache"
+) {
 
 	// Get RunNumber and MaxEvent if not provided.
 	if (RunNumber == 0) {

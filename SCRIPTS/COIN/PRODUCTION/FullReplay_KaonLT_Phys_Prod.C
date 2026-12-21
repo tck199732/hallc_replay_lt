@@ -1,5 +1,6 @@
-void FullReplay_KaonLT_Phys_Prod(Int_t RunNumber = 0, Int_t MaxEvent = 0, bool apply_offset = false,
-	const std::string &data_dir = "./cache") {
+void FullReplay_KaonLT_Phys_Prod(
+	Int_t RunNumber = 0, Int_t MaxEvent = 0, bool apply_offset = false, const std::string &data_dir = "./cache"
+) {
 
 	// Get RunNumber and MaxEvent if not provided.
 	if (RunNumber == 0) {

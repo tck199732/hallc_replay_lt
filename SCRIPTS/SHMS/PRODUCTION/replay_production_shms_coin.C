@@ -1,8 +1,12 @@
 void replay_production_shms_coin(
-	Int_t RunNumber = 0, Int_t MaxEvent = 0, Int_t FirstEvent = 1, const std::string output_dir = "ROOTfiles/Analysis",
+	// clang-format off
+	Int_t RunNumber = 0, 
+    Int_t MaxEvent = 0, 
+    Int_t FirstEvent = 1, 
+    const std::string output_dir = "ROOTfiles/Analysis",
 	const std::string &dbase_name = "DBASE/COIN/standard_KaonLT_NoOffsets.database",
-    const std::string& data_dir="./cache" // kaonlt
-    // const std::string& data_dir="./cache_pionlt" // pionlt
+	const std::string &data_dir = "./cache" // kaonlt
+	// clang-format on
 ) {
 
 	const char *RunFileNamePattern;
@@ -14,10 +18,6 @@ void replay_production_shms_coin(
 	}
 	std::vector<TString> pathList;
 	pathList.push_back(".");
-	pathList.push_back("./raw");
-	pathList.push_back("./raw.PionLT");
-	pathList.push_back("./raw_KaonLT");
-	pathList.push_back("./raw/../raw.copiedtotape");
 	pathList.push_back(data_dir.c_str());
 
 	if (gSystem->AccessPathName(output_dir.c_str())) {
@@ -122,37 +122,16 @@ void replay_production_shms_coin(
 	pscaler->SetUseFirstEvent(kTRUE);
 	gHaEvtHandlers->Add(pscaler);
 
-	/*
-	//Add event handler for helicity scalers
-	THcHelicityScaler *phelscaler = new THcHelicityScaler("P", "Hall C helicity scaler");
-	//phelscaler->SetDebugFile("PHelScaler.txt");
-	phelscaler->SetROC(8);
-	phelscaler->SetUseFirstEvent(kTRUE);
-	gHaEvtHandlers->Add(phelscaler);
-	*/
-
 	// Add event handler for DAQ configuration event
 	THcConfigEvtHandler *pconfig = new THcConfigEvtHandler("pconfig", "Hall C configuration event handler");
 	gHaEvtHandlers->Add(pconfig);
 
-	// Set up the analyzer - we use the standard one,
-	// but this could be an experiment-specific one as well.
-	// The Analyzer controls the reading of the data, executes
-	// tests/cuts, loops over Acpparatus's and PhysicsModules,
-	// and executes the output routines.
 	THcAnalyzer *analyzer = new THcAnalyzer;
-	// A simple event class to be output to the resulting tree.
-	// Creating your own descendant of THaEvent is one way of
-	// defining and controlling the output.
 	THaEvent *event = new THaEvent;
-	// Define the run(s) that we want to analyze.
-	// We just set up one, but this could be many.
 	THcRun *run = new THcRun(pathList, Form(RunFileNamePattern, RunNumber));
 
-	// Set to read in Hall C run database parameters
 	run->SetRunParamClass("THcRunParameters");
 
-	// Eventually need to learn to skip over, or properly analyze the pedestal events
 	run->SetEventRange(FirstEvent, MaxEvent); // Physics Event number, does not include scaler or control events.
 	run->SetNscan(1);
 	run->SetDataRequired(0x7);
@@ -166,23 +145,10 @@ void replay_production_shms_coin(
 
 	analyzer->SetEvent(event);
 	analyzer->SetMarkInterval(5000); // Print out every 5000 events
-	// Set EPICS event type
 	analyzer->SetEpicsEvtType(182);
-	// Define crate map
 	analyzer->SetCrateMapFileName("MAPS/db_cratemap.dat");
-	// Define output ROOT file
 	analyzer->SetOutFile(ROOTFileName.Data());
-	// Define DEF-file
-	analyzer->SetOdefFile("DEF-files/PRODUCTION/50k/Full_Replay_50k_SHMS.def");
-	// Define cuts file
-	analyzer->SetCutFile("DEF-files/PRODUCTION/CUTS/50k/Full_Replay_50k_SHMS_cuts.def"); // optional
-	// File to record accounting information for cuts
-	// analyzer->SetSummaryFile(
-	// 	Form("REPORT_OUTPUT/Analysis/50k/summary_coin_production_%d_%d.report", RunNumber, MaxEvent)
-	// ); // optional
-	// Start the actual analysis.
+	analyzer->SetOdefFile("DEF-files/PRODUCTION/KaonLT_DEF/shms_optics.def");
+	analyzer->SetCutFile("DEF-files/PRODUCTION/KaonLT_DEF/shms_optics_cut.def"); // optional
 	analyzer->Process(run);
-	// Create report file from template
-	// analyzer->PrintReport("TEMPLATES/SHMS/PRODUCTION/pstackana_production.template",
-	//			Form("MON_OUTPUT/replay_shms_coin_production_%d_%d.report", RunNumber, MaxEvent));  // optional
 }
