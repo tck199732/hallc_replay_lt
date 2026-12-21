@@ -1,0 +1,415 @@
+{
+    "E3p835_p-3p007_theta9p510_C1p5_rasterOFF": {
+        "data_runs": [
+            6620
+        ],
+        "group_id": "SHMS-01",
+        "beam_energy_gev": 3.835,
+        "central_momentum_gev_c": -3.007,
+        "central_angle_deg": 9.51,
+        "sieve": "In, centered",
+        "carbon_configuration": "Carbon 1.5%",
+        "foil_z_cm": [
+            0.0
+        ],
+        "raster": "OFF",
+        "dates": [
+            "2018-11-29"
+        ],
+        "comments": {}
+    },
+    "E4p933_p-3p500_theta9p500_C1p5_rasterOFF": {
+        "data_runs": [
+            6863,
+            6864,
+            6865,
+            6866,
+            6867,
+            6868
+        ],
+        "group_id": "SHMS-02",
+        "beam_energy_gev": 4.933,
+        "central_momentum_gev_c": -3.5,
+        "central_angle_deg": 9.5,
+        "sieve": "In, centered",
+        "carbon_configuration": "Carbon 1.5%",
+        "foil_z_cm": [
+            0.0
+        ],
+        "raster": "OFF",
+        "dates": [
+            "2018-12-12"
+        ],
+        "comments": {
+            "6868": "Clear sieve pattern"
+        }
+    },
+    "E6p190_p-3p939_theta9p500_C1p5_rasterOFF": {
+        "data_runs": [
+            7840
+        ],
+        "group_id": "SHMS-03",
+        "beam_energy_gev": 6.19,
+        "central_momentum_gev_c": -3.939,
+        "central_angle_deg": 9.5,
+        "sieve": "In, centered",
+        "carbon_configuration": "Carbon 1.5%",
+        "foil_z_cm": [
+            0.0
+        ],
+        "raster": "OFF",
+        "dates": [
+            "2019-03-23"
+        ],
+        "comments": {}
+    },
+    "E8p2_p-5p745_theta9p510_C1p5_rasterOFF": {
+        "data_runs": [
+            7947
+        ],
+        "group_id": "SHMS-04",
+        "beam_energy_gev": 8.2,
+        "central_momentum_gev_c": -5.745,
+        "central_angle_deg": 9.51,
+        "sieve": "In, centered",
+        "carbon_configuration": "Carbon 1.5%",
+        "foil_z_cm": [
+            0.0
+        ],
+        "raster": "OFF",
+        "dates": [
+            "2019-03-27"
+        ],
+        "comments": {}
+    },
+    "E10p588_p-8p035_theta9p500_Optics1_rasterON": {
+        "data_runs": [
+            4735,
+            4736,
+            4737,
+            4738,
+            4739,
+            4740,
+            4741
+        ],
+        "group_id": "SHMS-05",
+        "beam_energy_gev": 10.588,
+        "central_momentum_gev_c": -8.035,
+        "central_angle_deg": 9.5,
+        "sieve": "In, centered",
+        "carbon_configuration": "Optics 1",
+        "foil_z_cm": [
+            -10.0,
+            0.0,
+            10.0
+        ],
+        "raster": "ON",
+        "dates": [
+            "2018-09-27"
+        ],
+        "comments": {
+            "4735": "Unstable beam",
+            "4736": "Unstable beam",
+            "4737": "Unstable beam",
+            "4740": "Q1 tuning",
+            "4741": "Q1 tuning"
+        }
+    },
+    "E10p588_p-6p842_theta9p500_Optics1_rasterON": {
+        "data_runs": [
+            4742,
+            4743,
+            4744,
+            4745,
+            4746,
+            4748,
+            4756,
+            4773,
+            4774,
+            4775,
+            4776
+        ],
+        "group_id": "SHMS-06",
+        "beam_energy_gev": 10.588,
+        "central_momentum_gev_c": -6.842,
+        "central_angle_deg": 9.5,
+        "sieve": "In, centered",
+        "carbon_configuration": "Optics 1",
+        "foil_z_cm": [
+            -10.0,
+            0.0,
+            10.0
+        ],
+        "raster": "ON",
+        "dates": [
+            "2018-09-27",
+            "2018-09-28"
+        ],
+        "comments": {
+            "4746": "Q2 tuning",
+            "4748": "Q2 tuning",
+            "4756": "Q1 +0.3% above optimal",
+            "4773": "Q1 +0.4%",
+            "4774": "Q1 +0.4%",
+            "4775": "Q1 +0.4%",
+            "4776": "Q1 +0.4%"
+        }
+    },
+    "E10p588_p-6p300_theta9p500_Optics1_rasterON": {
+        "data_runs": [
+            4749,
+            4750,
+            4751,
+            4752,
+            4777,
+            4778,
+            4779
+        ],
+        "group_id": "SHMS-07",
+        "beam_energy_gev": 10.588,
+        "central_momentum_gev_c": -6.3,
+        "central_angle_deg": 9.5,
+        "sieve": "In, centered",
+        "carbon_configuration": "Optics 1",
+        "foil_z_cm": [
+            -10.0,
+            0.0,
+            10.0
+        ],
+        "raster": "ON",
+        "dates": [
+            "2018-09-28"
+        ],
+        "comments": {
+            "4749": "Q2 tuning",
+            "4777": "Q1 +0.2%",
+            "4778": "Q1 +0.2%",
+            "4779": "Q1 +0.2%"
+        }
+    },
+    "E10p588_p-5p500_theta9p500_Optics1_rasterON": {
+        "data_runs": [
+            4757,
+            4758
+        ],
+        "group_id": "SHMS-08",
+        "beam_energy_gev": 10.588,
+        "central_momentum_gev_c": -5.5,
+        "central_angle_deg": 9.5,
+        "sieve": "In, centered",
+        "carbon_configuration": "Optics 1",
+        "foil_z_cm": [
+            -10.0,
+            0.0,
+            10.0
+        ],
+        "raster": "ON",
+        "dates": [
+            "2018-09-28"
+        ],
+        "comments": {}
+    },
+    "E10p588_p-5p000_theta9p500_Optics1_rasterON": {
+        "data_runs": [
+            4759,
+            4760
+        ],
+        "group_id": "SHMS-09",
+        "beam_energy_gev": 10.588,
+        "central_momentum_gev_c": -5.0,
+        "central_angle_deg": 9.5,
+        "sieve": "In, centered",
+        "carbon_configuration": "Optics 1",
+        "foil_z_cm": [
+            -10.0,
+            0.0,
+            10.0
+        ],
+        "raster": "ON",
+        "dates": [
+            "2018-09-28"
+        ],
+        "comments": {}
+    },
+    "E10p588_p-4p500_theta9p500_Optics1_rasterON": {
+        "data_runs": [
+            4761,
+            4762
+        ],
+        "group_id": "SHMS-10",
+        "beam_energy_gev": 10.588,
+        "central_momentum_gev_c": -4.5,
+        "central_angle_deg": 9.5,
+        "sieve": "In, centered",
+        "carbon_configuration": "Optics 1",
+        "foil_z_cm": [
+            -10.0,
+            0.0,
+            10.0
+        ],
+        "raster": "ON",
+        "dates": [
+            "2018-09-28"
+        ],
+        "comments": {}
+    },
+    "E10p588_p-4p000_theta9p500_Optics1_rasterON": {
+        "data_runs": [
+            4763
+        ],
+        "group_id": "SHMS-11",
+        "beam_energy_gev": 10.588,
+        "central_momentum_gev_c": -4.0,
+        "central_angle_deg": 9.5,
+        "sieve": "In, centered",
+        "carbon_configuration": "Optics 1",
+        "foil_z_cm": [
+            -10.0,
+            0.0,
+            10.0
+        ],
+        "raster": "ON",
+        "dates": [
+            "2018-09-28"
+        ],
+        "comments": {}
+    },
+    "E10p588_p-7p500_theta9p500_Optics1_rasterON": {
+        "data_runs": [
+            4764,
+            4765,
+            4767,
+            4768,
+            4769,
+            4770,
+            4771,
+            4772
+        ],
+        "group_id": "SHMS-12",
+        "beam_energy_gev": 10.588,
+        "central_momentum_gev_c": -7.5,
+        "central_angle_deg": 9.5,
+        "sieve": "In, centered",
+        "carbon_configuration": "Optics 1",
+        "foil_z_cm": [
+            -10.0,
+            0.0,
+            10.0
+        ],
+        "raster": "ON",
+        "dates": [
+            "2018-09-28"
+        ],
+        "comments": {
+            "4764": "Q1 scan",
+            "4765": "Q1 scan",
+            "4767": "Q1 scan",
+            "4768": "Q1 scan",
+            "4769": "Q1 scan",
+            "4770": "Q1 scan",
+            "4771": "Q1 scan",
+            "4772": "Q1 scan"
+        }
+    },
+    "E10p588_p-6p300_theta20p000_C6A_rasterON": {
+        "data_runs": [
+            4782,
+            4783
+        ],
+        "group_id": "SHMS-13",
+        "beam_energy_gev": 10.588,
+        "central_momentum_gev_c": -6.3,
+        "central_angle_deg": 20.0,
+        "sieve": "In, centered",
+        "carbon_configuration": "Carbon 6% A",
+        "foil_z_cm": [
+            0.0
+        ],
+        "raster": "ON",
+        "dates": [
+            "2018-09-28"
+        ],
+        "comments": {}
+    },
+    "E10p588_p-6p300_theta9p500_C1p5_rasterON": {
+        "data_runs": [
+            4787
+        ],
+        "group_id": "SHMS-14",
+        "beam_energy_gev": 10.588,
+        "central_momentum_gev_c": -6.3,
+        "central_angle_deg": 9.5,
+        "sieve": "In, centered",
+        "carbon_configuration": "Carbon 1.5%",
+        "foil_z_cm": [
+            0.0
+        ],
+        "raster": "ON",
+        "dates": [
+            "2018-09-28"
+        ],
+        "comments": {
+            "4787": "Golden sieve run"
+        }
+    },
+    "E10p588_p-6p842_theta13p800_C1p5_rasterON": {
+        "data_runs": [
+            4803
+        ],
+        "group_id": "SHMS-15",
+        "beam_energy_gev": 10.588,
+        "central_momentum_gev_c": -6.842,
+        "central_angle_deg": 13.8,
+        "sieve": "In, centered",
+        "carbon_configuration": "Carbon 1.5%",
+        "foil_z_cm": [
+            0.0
+        ],
+        "raster": "ON",
+        "dates": [
+            "2018-09-29"
+        ],
+        "comments": {}
+    },
+    "E10p588_p-8p035_theta11p700_C1p5_rasterON": {
+        "data_runs": [
+            4818
+        ],
+        "group_id": "SHMS-16",
+        "beam_energy_gev": 10.588,
+        "central_momentum_gev_c": -8.035,
+        "central_angle_deg": 11.7,
+        "sieve": "In, centered",
+        "carbon_configuration": "Carbon 1.5%",
+        "foil_z_cm": [
+            0.0
+        ],
+        "raster": "ON",
+        "dates": [
+            "2018-09-29"
+        ],
+        "comments": {}
+    },
+    "E10p588_p-8p035_theta11p700_Optics1_rasterON": {
+        "data_runs": [
+            4819,
+            4820
+        ],
+        "group_id": "SHMS-17",
+        "beam_energy_gev": 10.588,
+        "central_momentum_gev_c": -8.035,
+        "central_angle_deg": 11.7,
+        "sieve": "In, centered",
+        "carbon_configuration": "Optics 1",
+        "foil_z_cm": [
+            -10.0,
+            0.0,
+            10.0
+        ],
+        "raster": "ON",
+        "dates": [
+            "2018-09-29"
+        ],
+        "comments": {}
+    }
+}
