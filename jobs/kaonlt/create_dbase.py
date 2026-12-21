@@ -54,6 +54,9 @@ def main():
 
     original_dbase = ROOT_DIR / "DBASE/COIN/standard_KaonLT.database"
     dbase = load_dbase(original_dbase)
+    missing_runs = sorted(set(all_runs) - dbase.keys())
+    if missing_runs:
+        raise ValueError(f"Runs missing from {original_dbase}: {missing_runs}")
 
     hms_flag_file = create_flags_param(
         ROOT_DIR / f"PARAM/HMS/GEN/KaonLT_PARAM/hmsflags_{tag}.param",

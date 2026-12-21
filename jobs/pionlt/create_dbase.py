@@ -30,6 +30,10 @@ def main():
                     kine_line,
                 )
 
+    missing_runs = sorted(set(runs) - calibrations.keys())
+    if missing_runs:
+        raise ValueError(f"Runs missing from {SOURCE_DBASE}: {missing_runs}")
+
     (REPLAY_DIR / PARAM_DIR).mkdir(parents=True, exist_ok=True)
     entries = []
     for run in runs:
