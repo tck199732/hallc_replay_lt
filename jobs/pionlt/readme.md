@@ -1,19 +1,26 @@
 # PionLT sieve jobs
 
-From the replay repository root, generate the zero-offset database and preview the batch:
+The HMS and SHMS replay lists are in `sieve/hms.json` and `sieve/shms.json`.
+Generate the shared zero-offset database and preview the Slurm scripts under
+`ROOTfiles/`:
 
 ```sh
 python3 jobs/pionlt/create_dbase.py
-python3 jobs/pionlt/sieve/submit.py --debug
+python3 jobs/pionlt/sieve/submit.py --arm hms --debug
+python3 jobs/pionlt/sieve/submit.py --arm shms --debug
 ```
 
-The generator writes calibration files for the sieve runs in `run_list.json`, using the standard PionLT kinematics and the zero-offset HMS and SHMS flags. The batch preview writes Slurm scripts under `ROOTfiles/`.
-
-Run one replay or submit the batch:
+On the JLab farm, check which raw files need staging:
 
 ```sh
-REPLAYPATH="$PWD" bash jobs/pionlt/sieve/run_optics.sh 11845
-python3 jobs/pionlt/sieve/submit.py
+python3 jobs/pionlt/check_missing_runs_cache.py
 ```
 
-The Bash runner loads the HCANA setup and runs both arms. It uses `/group/c-kaonlt/hcana_14_05_26` and accepts `REPLAYPATH` to select the replay checkout. Use `python3 jobs/pionlt/check_missing_runs_cache.py` to list raw files that need staging on the farm.
+Replay a run independently for each arm:
+
+```sh
+REPLAYPATH="$PWD" bash jobs/pionlt/sieve/run_optics_hms.sh 13045
+REPLAYPATH="$PWD" bash jobs/pionlt/sieve/run_optics_shms.sh 13045
+```
+
+Omit `--debug` to submit jobs. The default `--arm both` submits both lists.

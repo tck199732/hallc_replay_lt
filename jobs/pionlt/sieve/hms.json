@@ -1,0 +1,424 @@
+{
+    "E5p985_p-2p000_theta31p170_C0p5_rasterOFF": {
+        "data_runs": [
+            13045,
+            13046
+        ],
+        "group_id": "HMS-01",
+        "beam_energy_gev": 5.985,
+        "central_momentum_gev_c": -2.0,
+        "central_angle_deg": 31.17,
+        "sieve": "In",
+        "carbon_configuration": "Carbon 0.5%",
+        "foil_z_cm": [
+            0.0
+        ],
+        "raster": "OFF",
+        "dates": [
+            "2021-11-07"
+        ],
+        "comments": {
+            "13046": "Prescale changed"
+        }
+    },
+    "E5p985_p-2p000_theta31p170_Optics2_rasterOFF": {
+        "data_runs": [
+            13047,
+            13048
+        ],
+        "group_id": "HMS-02",
+        "beam_energy_gev": 5.985,
+        "central_momentum_gev_c": -2.0,
+        "central_angle_deg": 31.17,
+        "sieve": "In",
+        "carbon_configuration": "Optics 2",
+        "foil_z_cm": [
+            -3.0,
+            3.0
+        ],
+        "raster": "OFF",
+        "dates": [
+            "2021-11-07"
+        ],
+        "comments": {}
+    },
+    "E5p985_p-2p000_theta31p170_Optics1_rasterON": {
+        "data_runs": [
+            13049,
+            13050
+        ],
+        "group_id": "HMS-03",
+        "beam_energy_gev": 5.985,
+        "central_momentum_gev_c": -2.0,
+        "central_angle_deg": 31.17,
+        "sieve": "In",
+        "carbon_configuration": "Optics 1",
+        "foil_z_cm": [
+            -8.0,
+            8.0
+        ],
+        "raster": "ON",
+        "dates": [
+            "2021-11-08"
+        ],
+        "comments": {}
+    },
+    "E8p479_p-5p878_theta12p980_C0p5_rasterON": {
+        "data_runs": [
+            16186
+        ],
+        "group_id": "HMS-04",
+        "beam_energy_gev": 8.479,
+        "central_momentum_gev_c": -5.878,
+        "central_angle_deg": 12.98,
+        "sieve": "In",
+        "carbon_configuration": "Carbon 0.5%",
+        "foil_z_cm": [
+            0.0
+        ],
+        "raster": "ON",
+        "dates": [
+            "2022-08-14"
+        ],
+        "comments": {}
+    },
+    "E8p479_p-5p878_theta12p980_Optics1_rasterON": {
+        "data_runs": [
+            16187
+        ],
+        "group_id": "HMS-05",
+        "beam_energy_gev": 8.479,
+        "central_momentum_gev_c": -5.878,
+        "central_angle_deg": 12.98,
+        "sieve": "In",
+        "carbon_configuration": "Optics 1",
+        "foil_z_cm": [
+            -8.0,
+            8.0
+        ],
+        "raster": "ON",
+        "dates": [
+            "2022-08-14"
+        ],
+        "comments": {}
+    },
+    "E9p200_p-3p738_theta15p000_Optics1_rasterOFF": {
+        "data_runs": [
+            11824,
+            11825
+        ],
+        "group_id": "HMS-06",
+        "beam_energy_gev": 9.2,
+        "central_momentum_gev_c": -3.738,
+        "central_angle_deg": 15.0,
+        "sieve": "In",
+        "carbon_configuration": "Optics 1",
+        "foil_z_cm": [
+            -8.0,
+            8.0
+        ],
+        "raster": "OFF",
+        "dates": [
+            "2021-09-08"
+        ],
+        "comments": {
+            "11824": "See raster note",
+            "11825": "See raster note"
+        }
+    },
+    "E9p200_p-3p738_theta15p000_Optics2_rasterOFF": {
+        "data_runs": [
+            11826
+        ],
+        "group_id": "HMS-07",
+        "beam_energy_gev": 9.2,
+        "central_momentum_gev_c": -3.738,
+        "central_angle_deg": 15.0,
+        "sieve": "In",
+        "carbon_configuration": "Optics 2",
+        "foil_z_cm": [
+            -3.0,
+            3.0
+        ],
+        "raster": "OFF",
+        "dates": [
+            "2021-09-08"
+        ],
+        "comments": {}
+    },
+    "E9p200_p-3p738_theta15p000_C0p5_rasterOFF": {
+        "data_runs": [
+            11827,
+            11828
+        ],
+        "group_id": "HMS-08",
+        "beam_energy_gev": 9.2,
+        "central_momentum_gev_c": -3.738,
+        "central_angle_deg": 15.0,
+        "sieve": "In",
+        "carbon_configuration": "Carbon 0.5%",
+        "foil_z_cm": [
+            0.0
+        ],
+        "raster": "OFF",
+        "dates": [
+            "2021-09-08"
+        ],
+        "comments": {
+            "11828": "HMS 3/4 trigger"
+        }
+    },
+    "E9p200_p-3p738_theta15p000_C0p5_rasterOFF_Q3_followup": {
+        "data_runs": [
+            11845
+        ],
+        "group_id": "HMS-09",
+        "beam_energy_gev": 9.2,
+        "central_momentum_gev_c": -3.738,
+        "central_angle_deg": 15.0,
+        "sieve": "In",
+        "carbon_configuration": "Carbon 0.5%",
+        "foil_z_cm": [
+            0.0
+        ],
+        "raster": "OFF",
+        "dates": [
+            "2021-09-09"
+        ],
+        "comments": {
+            "11845": "HMS Q3 follow-up; sieve pattern confirmed"
+        }
+    },
+    "E9p200_p-1p026_theta16p700_C0p5_rasterOFF_Q3_reference": {
+        "data_runs": [
+            12224
+        ],
+        "group_id": "HMS-10",
+        "beam_energy_gev": 9.2,
+        "central_momentum_gev_c": -1.026,
+        "central_angle_deg": 16.7,
+        "sieve": "In",
+        "carbon_configuration": "Carbon 0.5%",
+        "foil_z_cm": [
+            0.0
+        ],
+        "raster": "OFF",
+        "dates": [
+            "2021-09-19"
+        ],
+        "comments": {
+            "12224": "Reference Q3 tune"
+        }
+    },
+    "E9p200_p-1p026_theta16p700_C0p5_rasterOFF_Q3_plus1pct": {
+        "data_runs": [
+            12225
+        ],
+        "group_id": "HMS-11",
+        "beam_energy_gev": 9.2,
+        "central_momentum_gev_c": -1.026,
+        "central_angle_deg": 16.7,
+        "sieve": "In",
+        "carbon_configuration": "Carbon 0.5%",
+        "foil_z_cm": [
+            0.0
+        ],
+        "raster": "OFF",
+        "dates": [
+            "2021-09-19"
+        ],
+        "comments": {
+            "12225": "Q3 +1%; replay shows a tilt"
+        }
+    },
+    "E9p200_p-1p026_theta16p700_C0p5_rasterOFF_HMS3of4": {
+        "data_runs": [
+            12226,
+            12227
+        ],
+        "group_id": "HMS-12",
+        "beam_energy_gev": 9.2,
+        "central_momentum_gev_c": -1.026,
+        "central_angle_deg": 16.7,
+        "sieve": "In",
+        "carbon_configuration": "Carbon 0.5%",
+        "foil_z_cm": [
+            0.0
+        ],
+        "raster": "OFF",
+        "dates": [
+            "2021-09-19"
+        ],
+        "comments": {
+            "12226": "HMS 3/4 trigger",
+            "12227": "HMS 3/4 trigger"
+        }
+    },
+    "E9p200_p-1p026_theta16p700_C0p5_rasterOFF_Q3_plus0p5pct": {
+        "data_runs": [
+            12229
+        ],
+        "group_id": "HMS-13",
+        "beam_energy_gev": 9.2,
+        "central_momentum_gev_c": -1.026,
+        "central_angle_deg": 16.7,
+        "sieve": "In",
+        "carbon_configuration": "Carbon 0.5%",
+        "foil_z_cm": [
+            0.0
+        ],
+        "raster": "OFF",
+        "dates": [
+            "2021-09-19"
+        ],
+        "comments": {
+            "12229": "Q3 +0.5%; restored EL_REAL trigger"
+        }
+    },
+    "E9p200_p-1p026_theta16p700_C0p5_rasterOFF_EL_REAL": {
+        "data_runs": [
+            12230
+        ],
+        "group_id": "HMS-14",
+        "beam_energy_gev": 9.2,
+        "central_momentum_gev_c": -1.026,
+        "central_angle_deg": 16.7,
+        "sieve": "In",
+        "carbon_configuration": "Carbon 0.5%",
+        "foil_z_cm": [
+            0.0
+        ],
+        "raster": "OFF",
+        "dates": [
+            "2021-09-19"
+        ],
+        "comments": {
+            "12230": "EL_REAL trigger"
+        }
+    },
+    "E10p536_p-4p400_theta12p500_C0p5_rasterOFF": {
+        "data_runs": [
+            14964
+        ],
+        "group_id": "HMS-15",
+        "beam_energy_gev": 10.536,
+        "central_momentum_gev_c": -4.4,
+        "central_angle_deg": 12.5,
+        "sieve": "In",
+        "carbon_configuration": "Carbon 0.5%",
+        "foil_z_cm": [
+            0.0
+        ],
+        "raster": "OFF",
+        "dates": [
+            "2022-06-16"
+        ],
+        "comments": {
+            "14964": "HMS optics checkout"
+        }
+    },
+    "E10p536_p-6p792_theta12p500_Optics1_rasterON": {
+        "data_runs": [
+            14970,
+            14971,
+            14972
+        ],
+        "group_id": "HMS-16",
+        "beam_energy_gev": 10.536,
+        "central_momentum_gev_c": -6.792,
+        "central_angle_deg": 12.5,
+        "sieve": "In",
+        "carbon_configuration": "Optics 1",
+        "foil_z_cm": [
+            -8.0,
+            8.0
+        ],
+        "raster": "ON",
+        "dates": [
+            "2022-06-17"
+        ],
+        "comments": {
+            "14972": "Taken after removal of the SHMS sieve"
+        }
+    },
+    "E10p536_p-6p792_theta12p500_C0p5_rasterON": {
+        "data_runs": [
+            14973
+        ],
+        "group_id": "HMS-17",
+        "beam_energy_gev": 10.536,
+        "central_momentum_gev_c": -6.792,
+        "central_angle_deg": 12.5,
+        "sieve": "In",
+        "carbon_configuration": "Carbon 0.5%",
+        "foil_z_cm": [
+            0.0
+        ],
+        "raster": "ON",
+        "dates": [
+            "2022-06-17"
+        ],
+        "comments": {
+            "14973": "Replay shows a target-y offset"
+        }
+    },
+    "E10p536_p-5p587_theta12p480_C0p5_rasterON": {
+        "data_runs": [
+            16023,
+            16030,
+            16031,
+            16032,
+            16033
+        ],
+        "group_id": "HMS-18",
+        "beam_energy_gev": 10.536,
+        "central_momentum_gev_c": -5.587,
+        "central_angle_deg": 12.48,
+        "sieve": "In",
+        "carbon_configuration": "Carbon 0.5%",
+        "foil_z_cm": [
+            0.0
+        ],
+        "raster": "ON",
+        "dates": [
+            "2022-08-08"
+        ],
+        "comments": {
+            "16023": "CaFe",
+            "16030": "CaFe; short prescale check",
+            "16031": "CaFe",
+            "16032": "CaFe; short prescale check",
+            "16033": "CaFe"
+        }
+    },
+    "E10p536_p-5p587_theta12p480_Optics1_rasterON": {
+        "data_runs": [
+            16024,
+            16025,
+            16029,
+            16034,
+            16035
+        ],
+        "group_id": "HMS-19",
+        "beam_energy_gev": 10.536,
+        "central_momentum_gev_c": -5.587,
+        "central_angle_deg": 12.48,
+        "sieve": "In",
+        "carbon_configuration": "Optics 1",
+        "foil_z_cm": [
+            -8.0,
+            8.0
+        ],
+        "raster": "ON",
+        "dates": [
+            "2022-08-08"
+        ],
+        "comments": {
+            "16024": "CaFe; verify statistics for each arm",
+            "16025": "CaFe; verify statistics for each arm",
+            "16029": "CaFe; verify statistics for each arm",
+            "16034": "CaFe; verify statistics for each arm",
+            "16035": "CaFe; verify statistics for each arm"
+        }
+    }
+}

@@ -16,7 +16,7 @@ SBATCH_JSON = JOB_DIR / "sbatch.json"
 SBATCH_SCRIPTS_DIR = REPLAYPATH / "ROOTfiles"
 
 
-def submit(run_dict: dict[str, dict], *, debug: bool = False):
+def submit(run_dict: dict[str, dict], arm: str, *, debug: bool = False):
     n_jobs = sum(
         len(runs["data_runs"]) + len(runs.get("dummy_runs", []))
         for runs in run_dict.values()
@@ -33,40 +33,40 @@ def submit(run_dict: dict[str, dict], *, debug: bool = False):
                 )
                 time.sleep(20)
 
-            submit_a_job(run, setting, debug=debug)
+            submit_a_job(run, setting, arm, debug=debug)
             job_count += 1
 
     action = "Prepared" if debug else "Processed"
-    print(f"{action} {job_count}/{n_jobs} jobs")
+    print(f"{action} {job_count}/{n_jobs} {arm.upper()} jobs")
 
 
-def submit_a_job(run, tag: str, debug: bool = False):
+def submit_a_job(run, tag: str, arm: str, debug: bool = False):
     """Submit a replay job to Slurm."""
     run_number = int(str(run))
     if not 10000 <= run_number <= 99999:
         raise ValueError("Run number must be a five-digit positive integer.")
 
     sbatch_config = load_json(SBATCH_JSON)
-    sbatch_config["job-name"] = f"replay_{run}_{tag}"
+    sbatch_config["job-name"] = f"replay_{run}_{arm}_{tag}"
 
     farm_out = (
         pathlib.Path("/farm_out") / os.environ["USER"] / "replay" / datetime.now().strftime("%Y-%m-%d")
     )
-    sbatch_config["output"] = str(farm_out / f"slurm_logs/{run}.out")
-    sbatch_config["error"] = str(farm_out / f"slurm_logs/{run}.err")
+    sbatch_config["output"] = str(farm_out / f"slurm_logs/{run}_{arm}.out")
+    sbatch_config["error"] = str(farm_out / f"slurm_logs/{run}_{arm}.err")
 
     command = "\n".join(
         [
             "module use /cvmfs/oasis.opensciencegrid.org/jlab/scicomp/sw/el9/modulefiles",
             "module load root/6.24.08-gcc11.4.0",
             f"export REPLAYPATH={shlex.quote(str(REPLAYPATH))}",
-            shlex.join(["bash", str(JOB_DIR / "run_optics.sh"), str(run_number)]),
+            shlex.join(["bash", str(JOB_DIR / f"run_optics_{arm}.sh"), str(run_number)]),
         ]
     )
     submit_sbatch_script(
         command=command,
         sbatch_settings=sbatch_config,
-        sbatch_path=SBATCH_SCRIPTS_DIR / f"{run}.sb",
+        sbatch_path=SBATCH_SCRIPTS_DIR / f"{run}_{arm}.sb",
         root_dir=REPLAYPATH,
         debug=debug,
     )
@@ -80,14 +80,9 @@ def load_json(file_path):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Submit PionLT sieve replays.")
     parser.add_argument("-d", "--debug", action="store_true", help="Write Slurm scripts only.")
+    parser.add_argument("--arm", choices=("hms", "shms", "both"), default="both")
     args = parser.parse_args()
-    d = load_json(JOB_DIR / "run_list.json")
-#     d = {
-#           "PionLT_2021": {
-#     "data_runs": [
-#       13044
-#     ]
-#   }
 
-#     }
-    submit(d, debug=args.debug)
+    arms = ("hms", "shms") if args.arm == "both" else (args.arm,)
+    for arm in arms:
+        submit(load_json(JOB_DIR / f"{arm}.json"), arm, debug=args.debug)
