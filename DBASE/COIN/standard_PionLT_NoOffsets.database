@@ -1,59 +1,167 @@
+11824-11824
+g_ctp_parm_filename = "DBASE/COIN/DB_PionLT/PionLT_Calib_NoOffsets/11824.param"
+g_ctp_kinematics_filename = "DBASE/COIN/DB_PionLT/standard_PionLT_NoOffsets.kinematics"
+
+11825-11825
+g_ctp_parm_filename = "DBASE/COIN/DB_PionLT/PionLT_Calib_NoOffsets/11825.param"
+g_ctp_kinematics_filename = "DBASE/COIN/DB_PionLT/standard_PionLT_NoOffsets.kinematics"
+
+11826-11826
+g_ctp_parm_filename = "DBASE/COIN/DB_PionLT/PionLT_Calib_NoOffsets/11826.param"
+g_ctp_kinematics_filename = "DBASE/COIN/DB_PionLT/standard_PionLT_NoOffsets.kinematics"
+
+11827-11827
+g_ctp_parm_filename = "DBASE/COIN/DB_PionLT/PionLT_Calib_NoOffsets/11827.param"
+g_ctp_kinematics_filename = "DBASE/COIN/DB_PionLT/standard_PionLT_NoOffsets.kinematics"
+
+11828-11828
+g_ctp_parm_filename = "DBASE/COIN/DB_PionLT/PionLT_Calib_NoOffsets/11828.param"
+g_ctp_kinematics_filename = "DBASE/COIN/DB_PionLT/standard_PionLT_NoOffsets.kinematics"
+
 11845-11845
 g_ctp_parm_filename = "DBASE/COIN/DB_PionLT/PionLT_Calib_NoOffsets/11845.param"
-g_ctp_kinematics_filename = "DBASE/COIN/DB_PionLT/standard_PionLT.kinematics"
+g_ctp_kinematics_filename = "DBASE/COIN/DB_PionLT/standard_PionLT_NoOffsets.kinematics"
 
 12224-12224
 g_ctp_parm_filename = "DBASE/COIN/DB_PionLT/PionLT_Calib_NoOffsets/12224.param"
-g_ctp_kinematics_filename = "DBASE/COIN/DB_PionLT/standard_PionLT.kinematics"
+g_ctp_kinematics_filename = "DBASE/COIN/DB_PionLT/standard_PionLT_NoOffsets.kinematics"
 
 12225-12225
 g_ctp_parm_filename = "DBASE/COIN/DB_PionLT/PionLT_Calib_NoOffsets/12225.param"
-g_ctp_kinematics_filename = "DBASE/COIN/DB_PionLT/standard_PionLT.kinematics"
+g_ctp_kinematics_filename = "DBASE/COIN/DB_PionLT/standard_PionLT_NoOffsets.kinematics"
 
 12226-12226
 g_ctp_parm_filename = "DBASE/COIN/DB_PionLT/PionLT_Calib_NoOffsets/12226.param"
-g_ctp_kinematics_filename = "DBASE/COIN/DB_PionLT/standard_PionLT.kinematics"
+g_ctp_kinematics_filename = "DBASE/COIN/DB_PionLT/standard_PionLT_NoOffsets.kinematics"
 
 12227-12227
 g_ctp_parm_filename = "DBASE/COIN/DB_PionLT/PionLT_Calib_NoOffsets/12227.param"
-g_ctp_kinematics_filename = "DBASE/COIN/DB_PionLT/standard_PionLT.kinematics"
-
-12228-12228
-g_ctp_parm_filename = "DBASE/COIN/DB_PionLT/PionLT_Calib_NoOffsets/12228.param"
-g_ctp_kinematics_filename = "DBASE/COIN/DB_PionLT/standard_PionLT.kinematics"
+g_ctp_kinematics_filename = "DBASE/COIN/DB_PionLT/standard_PionLT_NoOffsets.kinematics"
 
 12229-12229
 g_ctp_parm_filename = "DBASE/COIN/DB_PionLT/PionLT_Calib_NoOffsets/12229.param"
-g_ctp_kinematics_filename = "DBASE/COIN/DB_PionLT/standard_PionLT.kinematics"
+g_ctp_kinematics_filename = "DBASE/COIN/DB_PionLT/standard_PionLT_NoOffsets.kinematics"
 
 12230-12230
 g_ctp_parm_filename = "DBASE/COIN/DB_PionLT/PionLT_Calib_NoOffsets/12230.param"
-g_ctp_kinematics_filename = "DBASE/COIN/DB_PionLT/standard_PionLT.kinematics"
-
-13044-13044
-g_ctp_parm_filename = "DBASE/COIN/DB_PionLT/PionLT_Calib_NoOffsets/13044.param"
-g_ctp_kinematics_filename = "DBASE/COIN/DB_PionLT/standard_PionLT.kinematics"
+g_ctp_kinematics_filename = "DBASE/COIN/DB_PionLT/standard_PionLT_NoOffsets.kinematics"
 
 13045-13045
 g_ctp_parm_filename = "DBASE/COIN/DB_PionLT/PionLT_Calib_NoOffsets/13045.param"
-g_ctp_kinematics_filename = "DBASE/COIN/DB_PionLT/standard_PionLT.kinematics"
+g_ctp_kinematics_filename = "DBASE/COIN/DB_PionLT/standard_PionLT_NoOffsets.kinematics"
 
 13046-13046
 g_ctp_parm_filename = "DBASE/COIN/DB_PionLT/PionLT_Calib_NoOffsets/13046.param"
-g_ctp_kinematics_filename = "DBASE/COIN/DB_PionLT/standard_PionLT.kinematics"
+g_ctp_kinematics_filename = "DBASE/COIN/DB_PionLT/standard_PionLT_NoOffsets.kinematics"
 
 13047-13047
 g_ctp_parm_filename = "DBASE/COIN/DB_PionLT/PionLT_Calib_NoOffsets/13047.param"
-g_ctp_kinematics_filename = "DBASE/COIN/DB_PionLT/standard_PionLT.kinematics"
+g_ctp_kinematics_filename = "DBASE/COIN/DB_PionLT/standard_PionLT_NoOffsets.kinematics"
 
 13048-13048
 g_ctp_parm_filename = "DBASE/COIN/DB_PionLT/PionLT_Calib_NoOffsets/13048.param"
-g_ctp_kinematics_filename = "DBASE/COIN/DB_PionLT/standard_PionLT.kinematics"
+g_ctp_kinematics_filename = "DBASE/COIN/DB_PionLT/standard_PionLT_NoOffsets.kinematics"
 
 13049-13049
 g_ctp_parm_filename = "DBASE/COIN/DB_PionLT/PionLT_Calib_NoOffsets/13049.param"
-g_ctp_kinematics_filename = "DBASE/COIN/DB_PionLT/standard_PionLT.kinematics"
+g_ctp_kinematics_filename = "DBASE/COIN/DB_PionLT/standard_PionLT_NoOffsets.kinematics"
 
 13050-13050
 g_ctp_parm_filename = "DBASE/COIN/DB_PionLT/PionLT_Calib_NoOffsets/13050.param"
-g_ctp_kinematics_filename = "DBASE/COIN/DB_PionLT/standard_PionLT.kinematics"
+g_ctp_kinematics_filename = "DBASE/COIN/DB_PionLT/standard_PionLT_NoOffsets.kinematics"
+
+14909-14909
+g_ctp_parm_filename = "DBASE/COIN/DB_PionLT/PionLT_Calib_NoOffsets/14909.param"
+g_ctp_kinematics_filename = "DBASE/COIN/DB_PionLT/standard_PionLT_NoOffsets.kinematics"
+
+14910-14910
+g_ctp_parm_filename = "DBASE/COIN/DB_PionLT/PionLT_Calib_NoOffsets/14910.param"
+g_ctp_kinematics_filename = "DBASE/COIN/DB_PionLT/standard_PionLT_NoOffsets.kinematics"
+
+14911-14911
+g_ctp_parm_filename = "DBASE/COIN/DB_PionLT/PionLT_Calib_NoOffsets/14911.param"
+g_ctp_kinematics_filename = "DBASE/COIN/DB_PionLT/standard_PionLT_NoOffsets.kinematics"
+
+14912-14912
+g_ctp_parm_filename = "DBASE/COIN/DB_PionLT/PionLT_Calib_NoOffsets/14912.param"
+g_ctp_kinematics_filename = "DBASE/COIN/DB_PionLT/standard_PionLT_NoOffsets.kinematics"
+
+14913-14913
+g_ctp_parm_filename = "DBASE/COIN/DB_PionLT/PionLT_Calib_NoOffsets/14913.param"
+g_ctp_kinematics_filename = "DBASE/COIN/DB_PionLT/standard_PionLT_NoOffsets.kinematics"
+
+14964-14964
+g_ctp_parm_filename = "DBASE/COIN/DB_PionLT/PionLT_Calib_NoOffsets/14964.param"
+g_ctp_kinematics_filename = "DBASE/COIN/DB_PionLT/standard_PionLT_NoOffsets.kinematics"
+
+14968-14968
+g_ctp_parm_filename = "DBASE/COIN/DB_PionLT/PionLT_Calib_NoOffsets/14968.param"
+g_ctp_kinematics_filename = "DBASE/COIN/DB_PionLT/standard_PionLT_NoOffsets.kinematics"
+
+14969-14969
+g_ctp_parm_filename = "DBASE/COIN/DB_PionLT/PionLT_Calib_NoOffsets/14969.param"
+g_ctp_kinematics_filename = "DBASE/COIN/DB_PionLT/standard_PionLT_NoOffsets.kinematics"
+
+14970-14970
+g_ctp_parm_filename = "DBASE/COIN/DB_PionLT/PionLT_Calib_NoOffsets/14970.param"
+g_ctp_kinematics_filename = "DBASE/COIN/DB_PionLT/standard_PionLT_NoOffsets.kinematics"
+
+14971-14971
+g_ctp_parm_filename = "DBASE/COIN/DB_PionLT/PionLT_Calib_NoOffsets/14971.param"
+g_ctp_kinematics_filename = "DBASE/COIN/DB_PionLT/standard_PionLT_NoOffsets.kinematics"
+
+14972-14972
+g_ctp_parm_filename = "DBASE/COIN/DB_PionLT/PionLT_Calib_NoOffsets/14972.param"
+g_ctp_kinematics_filename = "DBASE/COIN/DB_PionLT/standard_PionLT_NoOffsets.kinematics"
+
+14973-14973
+g_ctp_parm_filename = "DBASE/COIN/DB_PionLT/PionLT_Calib_NoOffsets/14973.param"
+g_ctp_kinematics_filename = "DBASE/COIN/DB_PionLT/standard_PionLT_NoOffsets.kinematics"
+
+16023-16023
+g_ctp_parm_filename = "DBASE/COIN/DB_PionLT/PionLT_Calib_NoOffsets/16023.param"
+g_ctp_kinematics_filename = "DBASE/COIN/DB_PionLT/standard_PionLT_NoOffsets.kinematics"
+
+16024-16024
+g_ctp_parm_filename = "DBASE/COIN/DB_PionLT/PionLT_Calib_NoOffsets/16024.param"
+g_ctp_kinematics_filename = "DBASE/COIN/DB_PionLT/standard_PionLT_NoOffsets.kinematics"
+
+16025-16025
+g_ctp_parm_filename = "DBASE/COIN/DB_PionLT/PionLT_Calib_NoOffsets/16025.param"
+g_ctp_kinematics_filename = "DBASE/COIN/DB_PionLT/standard_PionLT_NoOffsets.kinematics"
+
+16029-16029
+g_ctp_parm_filename = "DBASE/COIN/DB_PionLT/PionLT_Calib_NoOffsets/16029.param"
+g_ctp_kinematics_filename = "DBASE/COIN/DB_PionLT/standard_PionLT_NoOffsets.kinematics"
+
+16030-16030
+g_ctp_parm_filename = "DBASE/COIN/DB_PionLT/PionLT_Calib_NoOffsets/16030.param"
+g_ctp_kinematics_filename = "DBASE/COIN/DB_PionLT/standard_PionLT_NoOffsets.kinematics"
+
+16031-16031
+g_ctp_parm_filename = "DBASE/COIN/DB_PionLT/PionLT_Calib_NoOffsets/16031.param"
+g_ctp_kinematics_filename = "DBASE/COIN/DB_PionLT/standard_PionLT_NoOffsets.kinematics"
+
+16032-16032
+g_ctp_parm_filename = "DBASE/COIN/DB_PionLT/PionLT_Calib_NoOffsets/16032.param"
+g_ctp_kinematics_filename = "DBASE/COIN/DB_PionLT/standard_PionLT_NoOffsets.kinematics"
+
+16033-16033
+g_ctp_parm_filename = "DBASE/COIN/DB_PionLT/PionLT_Calib_NoOffsets/16033.param"
+g_ctp_kinematics_filename = "DBASE/COIN/DB_PionLT/standard_PionLT_NoOffsets.kinematics"
+
+16034-16034
+g_ctp_parm_filename = "DBASE/COIN/DB_PionLT/PionLT_Calib_NoOffsets/16034.param"
+g_ctp_kinematics_filename = "DBASE/COIN/DB_PionLT/standard_PionLT_NoOffsets.kinematics"
+
+16035-16035
+g_ctp_parm_filename = "DBASE/COIN/DB_PionLT/PionLT_Calib_NoOffsets/16035.param"
+g_ctp_kinematics_filename = "DBASE/COIN/DB_PionLT/standard_PionLT_NoOffsets.kinematics"
+
+16186-16186
+g_ctp_parm_filename = "DBASE/COIN/DB_PionLT/PionLT_Calib_NoOffsets/16186.param"
+g_ctp_kinematics_filename = "DBASE/COIN/DB_PionLT/standard_PionLT_NoOffsets.kinematics"
+
+16187-16187
+g_ctp_parm_filename = "DBASE/COIN/DB_PionLT/PionLT_Calib_NoOffsets/16187.param"
+g_ctp_kinematics_filename = "DBASE/COIN/DB_PionLT/standard_PionLT_NoOffsets.kinematics"

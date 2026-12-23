@@ -1,18 +1,52 @@
 #!/usr/bin/env python3
 import json
+import re
 from pathlib import Path
 
 JOB_DIR = Path(__file__).resolve().parent
 REPLAY_DIR = JOB_DIR.parents[1]
 COIN_DBASE = Path("DBASE/COIN")
-SOURCE_DBASE = COIN_DBASE / "DB_PionLT/standard_PionLT.database"
+PIONLT_DBASE = COIN_DBASE / "DB_PionLT"
+SOURCE_DBASE = PIONLT_DBASE / "standard_PionLT.database"
+SOURCE_KINEMATICS = PIONLT_DBASE / "standard_PionLT.kinematics"
 OUTPUT_DBASE = COIN_DBASE / "standard_PionLT_NoOffsets.database"
-PARAM_DIR = COIN_DBASE / "DB_PionLT/PionLT_Calib_NoOffsets"
+OUTPUT_KINEMATICS = PIONLT_DBASE / "standard_PionLT_NoOffsets.kinematics"
+PARAM_DIR = PIONLT_DBASE / "PionLT_Calib_NoOffsets"
+
+
+def load_kinematics(runs):
+    """Collect the original kinematic assignments for each requested run."""
+    kinematics = {}
+    matching_runs = []
+    for line in (REPLAY_DIR / SOURCE_KINEMATICS).read_text().splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+
+        header = re.fullmatch(r"(\d+)(?:\s*-\s*(\d+))?", line)
+        if header:
+            low = int(header[1])
+            high = int(header[2] or header[1])
+            matching_runs = [run for run in runs if low <= run <= high]
+        elif "=" in line:
+            key = line.split("=", 1)[0].strip()
+            for run in matching_runs:
+                kinematics.setdefault(run, {})[key] = line
+
+    missing_runs = sorted(set(runs) - kinematics.keys())
+    if missing_runs:
+        raise ValueError(f"Runs missing from {SOURCE_KINEMATICS}: {missing_runs}")
+
+    return kinematics
 
 
 def main():
-    run_list = json.loads((JOB_DIR / "sieve/run_list.json").read_text())
-    runs = sorted({int(run) for group in run_list.values() for run in group["data_runs"]})
+    runs = sorted({
+        int(run)
+        for arm in ("hms", "shms")
+        for group in json.loads((JOB_DIR / f"sieve/{arm}.json").read_text()).values()
+        for run in group["data_runs"] + group.get("dummy_runs", [])
+    })
 
     lines = [
         line.strip()
@@ -25,29 +59,54 @@ def main():
         low, _, high = header.partition("-")
         for run in runs:
             if int(low) <= run <= int(high or low):
-                calibrations[run] = (
-                    param_line.split("=", 1)[1].strip().strip('"'),
-                    kine_line,
-                )
+                source_kine = Path(kine_line.split("=", 1)[1].strip().strip('"'))
+                if source_kine != SOURCE_KINEMATICS:
+                    raise ValueError(
+                        f"Unexpected kinematics file for run {run}: {source_kine}"
+                    )
+                calibrations[run] = param_line.split("=", 1)[1].strip().strip('"')
 
     missing_runs = sorted(set(runs) - calibrations.keys())
     if missing_runs:
         raise ValueError(f"Runs missing from {SOURCE_DBASE}: {missing_runs}")
 
-    (REPLAY_DIR / PARAM_DIR).mkdir(parents=True, exist_ok=True)
+    kinematics = load_kinematics(runs)
+    kine_entries = []
     entries = []
+    output_params = {}
     for run in runs:
-        source_param, kine_line = calibrations[run]
+        source_param = calibrations[run]
         params = (REPLAY_DIR / source_param).read_text()
         for arm, name in (("HMS", "hmsflags"), ("SHMS", "shmsflags")):
             prefix = f"PARAM/{arm}/GEN/PionLT_PARAM/{name}_HeePCoin"
-            params = params.replace(f"{prefix}_Global_Offset.param", f"{prefix}_No_Offset.param")
+            no_offset = f"{prefix}_No_Offset.param"
+            if not (REPLAY_DIR / no_offset).is_file():
+                raise FileNotFoundError(REPLAY_DIR / no_offset)
+            params = re.sub(
+                rf"{prefix}_Global_Offset[^\s\"]*\.param",
+                no_offset,
+                params,
+            )
+            if not re.search(
+                rf'^\s*#include\s+"{re.escape(no_offset)}"', params, re.MULTILINE
+            ):
+                raise ValueError(f"Missing {arm} no-offset flag include for run {run}")
 
         output_param = PARAM_DIR / f"{run:05d}.param"
-        (REPLAY_DIR / output_param).write_text(params)
-        entries.append(f'{run}-{run}\ng_ctp_parm_filename = "{output_param}"\n{kine_line}')
+        output_params[output_param] = params
+        kine_entries.append("\n".join([str(run), *kinematics[run].values()]))
+        entries.append(
+            f'{run}-{run}\n'
+            f'g_ctp_parm_filename = "{output_param}"\n'
+            f'g_ctp_kinematics_filename = "{OUTPUT_KINEMATICS}"'
+        )
 
+    (REPLAY_DIR / PARAM_DIR).mkdir(parents=True, exist_ok=True)
+    for output_param, params in output_params.items():
+        (REPLAY_DIR / output_param).write_text(params)
+    (REPLAY_DIR / OUTPUT_KINEMATICS).write_text("\n\n".join(kine_entries) + "\n")
     (REPLAY_DIR / OUTPUT_DBASE).write_text("\n\n".join(entries) + "\n")
+    print(f"Wrote {OUTPUT_KINEMATICS} for {len(runs)} sieve runs.")
     print(f"Wrote {OUTPUT_DBASE} for {len(runs)} sieve runs.")
 
     (REPLAY_DIR / PARAM_DIR / ".gitignore").write_text("*\n")
